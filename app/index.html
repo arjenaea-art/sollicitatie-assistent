@@ -735,7 +735,7 @@ function renderStart(){const st=setupState(),p=S.prof;
  document.querySelectorAll(".step").forEach(el=>{const k=el.dataset.k;el.classList.toggle("done",!!st[k]);el.querySelector(".circ").innerHTML=st[k]?ic("check"):String([...el.parentNode.children].indexOf(el)+1);el.querySelector(".st").textContent=txt[k][0]});
  const req=["account","gmail","profiel","cv","auto"],n=req.filter(k=>st[k]).length,pct=Math.round(n/req.length*100);
  $("progPct").textContent=pct+"%";$("progBar").style.width=pct+"%";$("progTxt").textContent=n===req.length?"Alles staat klaar. Kijk bij Vacatures of zoek bedrijven.":n+" van "+req.length+" stappen klaar";
- const nx=req.find(k=>!st[k]),href={account:PAGES,gmail:"#start",profiel:"#profiel",cv:"#cv",auto:"#automatisch"},lab={account:"Installeer je eigen exemplaar",gmail:"Test Gmail",profiel:"Vul je profiel in",cv:"Upload je cv en brief",auto:"Zet automatisch aan"};
+ const nx=req.find(k=>!st[k]),href={account:REPO+"#installeren",gmail:"#start",profiel:"#profiel",cv:"#cv",auto:"#automatisch"},lab={account:"Installeer je eigen exemplaar",gmail:"Test Gmail",profiel:"Vul je profiel in",cv:"Upload je cv en brief",auto:"Zet automatisch aan"};
  const nb=$("nextBtn");if(nx){nb.textContent=lab[nx];nb.href=href[nx];nb.target=nx==="account"?"_blank":"";nb.dataset.k=nx}else{nb.textContent="Naar vacatures";nb.href="#vacatures";nb.target="";nb.dataset.k=""}
  $("hello").textContent=p.naam?"Hoi "+p.naam.split(" ")[0]+", hier staat je sollicitatie-assistent":"Welkom bij je sollicitatie-assistent";
  const c=k=>S.sol.filter(r=>r.status===k).length,nieuw=S.vac.filter(v=>(v.status||"nieuw")==="nieuw").length;
@@ -744,7 +744,7 @@ function renderStart(){const st=setupState(),p=S.prof;
  const nv=$("nVac"),ns=$("nSol");nv.textContent=nieuw;nv.hidden=!nieuw;ns.textContent=S.sol.length;ns.hidden=!S.sol.length;
  $("notOwner").hidden=S.owner;renderOpenReady()}
 $("feat").innerHTML=FEATS.map(([i,t,d,h])=>'<div class="fc glass"><div class="ic">'+ic(i)+'</div><h3>'+esc(t)+'</h3><p>'+esc(d)+'</p><p class="how">'+esc(h)+'</p></div>').join("");
-["repoLink1","repoLink2"].forEach(id=>{$(id).href=PAGES;$(id).textContent=PAGES.replace("https://","")});
+["repoLink1","repoLink2"].forEach(id=>{$(id).href=REPO+"#installeren";$(id).textContent=REPO.replace("https://","")});
 $("nextBtn").addEventListener("click",e=>{if($("nextBtn").dataset.k==="gmail"){e.preventDefault();$("testGmail").click()}});
 $("testGmail").addEventListener("click",()=>busy($("testGmail"),async()=>{const el=document.querySelector('.step[data-k="gmail"] .st');el.textContent="Gmail testen…";
  try{await call(GM,"search_threads",{query:"newer_than:2d",pageSize:1,view:"THREAD_VIEW_IDS_ONLY"});await saveMeta({gmailOk:true});toast("Gmail werkt.","ok")}catch(e){el.textContent=mcpErr(e,"Gmail");toast(mcpErr(e,"Gmail"),"bad")}}));
@@ -1038,7 +1038,7 @@ async function migrate(){if(S.migrating||!S.mcp||!S.metaOk||!S.owner||!appRef())
 /* ============ render & boot ============ */
 let rq=0;function renderAll(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderStart();renderVac();renderBed();renderSol();renderAuto();renderVb();renderCv();renderDetail(false)})}
 (async()=>{const bt=$("bootTxt");
- if(!window.claude||typeof window.claude.use!=="function"){$("boot").querySelector(".spin").hidden=true;bt.textContent="Open deze app in Claude (claude.ai of de Claude-app). Installeren doe je via "+PAGES;return}
+ if(!window.claude||typeof window.claude.use!=="function"){$("boot").querySelector(".spin").hidden=true;bt.textContent="Open deze app in Claude (claude.ai of de Claude-app). Installeren doe je via "+REPO;return}
  const t=setTimeout(()=>{bt.textContent="Laden duurt lang. Ben je ingelogd bij Claude?"},10000);
  S.user=await claude.use("user");S.db=await claude.use("db");
  if(!S.db||!S.user){clearTimeout(t);$("boot").querySelector(".spin").hidden=true;bt.textContent="Log in bij Claude om je sollicitatie-assistent te gebruiken.";return}

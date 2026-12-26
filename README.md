@@ -2,7 +2,7 @@
 
 Je eigen sollicitatie-assistent in Claude. Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.
 
-**Installatiepagina met stappenplan:** https://arjenaea-art.github.io/sollicitatie-assistent/
+**Installatiepagina met stappenplan:** https://arjenaea-art.github.io/sollicitatie-assistent/ (of volg de stappen hieronder)
 
 ![Startscherm](img/start.jpg)
 
@@ -14,11 +14,29 @@ Je eigen sollicitatie-assistent in Claude. Claude zoekt elke ochtend vacatures d
 
 ## Installeren
 
-1. Open een nieuwe chat op [claude.ai](https://claude.ai/new) en plak de installatie-opdracht van de [installatiepagina](https://arjenaea-art.github.io/sollicitatie-assistent/#installeren). Claude zet de app als jouw eigen artifact klaar en geeft je de link.
-2. Koppel Gmail: Claude › Plugins › Gmail › Verbinden. Klik daarna in de app op **Test Gmail**.
+1. Open een nieuwe chat op [claude.ai](https://claude.ai/new), plak deze opdracht en verstuur hem. Claude zet de app als jouw eigen artifact klaar en geeft je de link.
+
+```text
+Installeer de Sollicitatie-assistent als mijn eigen Claude-app.
+
+1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o sollicitatie-assistent.html
+   Lees het hele bestand door voordat je het publiceert.
+2. Publiceer het als een nieuw, privé artifact met de titel "Sollicitatie-assistent" (icoon: briefcase).
+3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
+   {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
+   - db en user: mijn eigen privé-opslag in de app
+   - sample: Claude schrijft brieven en past mijn cv aan
+   - downloads: cv en brief als PDF downloaden
+   - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
+   - Claude Code Remote: de geplande taken aanmaken (dagelijkse check en online klussen)
+4. Vervang in de pagina de tekst __SLUG__ door de slug van het nieuwe artifact en __URL__ door de link ervan (https://claude.ai/artifact/…), en publiceer die wijziging.
+5. Geef me de link naar mijn app.
+```
+
+2. Koppel Gmail: Claude › **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)) › Gmail › **Verbinden**. Klik daarna in de app op **Test Gmail** en kies **Toestaan**.
 3. Vul je **Profiel** in (en eventueel een paar voorbeeldvacatures).
 4. Upload je cv en motivatiebrief bij **Cv & brief**.
-5. Zet bij **Automatisch** de dagelijkse check aan (standaard 08:00).
+5. Zet bij **Automatisch** de dagelijkse check aan (standaard 08:00). Vraagt een taak om goedkeuring? Open [claude.ai/scheduled-task](https://claude.ai/scheduled-task), open de taak en kies bij Permissions **Automatically approve**.
 
 ## Functies
 
