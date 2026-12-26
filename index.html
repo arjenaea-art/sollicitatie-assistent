@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sollicitatie-assistent voor Claude</title>
+<meta name="description" content="Installeer je eigen sollicitatie-assistent in Claude: dagelijks vacatures, motivatiebrieven, cv aanpassen per vacature, bedrijven zoeken en open sollicitaties klaarzetten in Gmail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121831;--line:rgba(160,176,255,.17);--line2:rgba(160,176,255,.3);--ink:#eef1ff;--mut:#9ea6cc;--teal:#19d3c0;--vio:#8b6cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 520px at 0% -10%,rgba(25,211,192,.13),transparent 60%),radial-gradient(800px 600px at 100% 110%,rgba(139,108,255,.16),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--teal)}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.05);cursor:pointer;font:600 15px Inter,sans-serif;color:var(--ink);text-decoration:none}
+.btn.p{background:linear-gradient(90deg,#16cbb8,#0ea5c6);border-color:transparent;color:#061a1f}
+.btn.v{background:linear-gradient(90deg,#8b6cff,#6a4cf5);border-color:transparent;color:#fff}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+header{padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px Outfit,sans-serif}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#19d3c0,#8b6cff);display:grid;place-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:30px 0 50px}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,56px)}
+.hero p{color:#c9cff0;margin-top:16px;font-size:17.5px;max-width:52ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.shot{border-radius:16px;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45);width:100%;display:block}
+.cap{color:var(--mut);font-size:13px;margin-top:8px}
+section{padding:40px 0}
+section>h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
+section>.lead{color:var(--mut);max-width:70ch;margin-bottom:24px}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.need div{padding:18px}
+.need b{display:block;font:600 18px Outfit,sans-serif;margin-bottom:4px}
+.need span{color:#c4cae9;font-size:15px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:22px}
+.num{width:46px;height:46px;border-radius:50%;border:2px solid var(--vio);display:grid;place-items:center;font:600 19px Outfit,sans-serif;color:#c8bbff}
+.step h3{font-size:21px}
+.step p,.step li{color:#c4cae9}
+.step p{margin-top:6px}
+.step ol,.step ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+pre{white-space:pre-wrap;background:rgba(10,14,34,.6);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;line-height:1.55;margin:14px 0 0;max-height:360px;overflow:auto}
+.copy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ok{color:var(--teal);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.fc{padding:20px}
+.fc h3{font-size:19px;margin-bottom:6px}
+.fc p{color:#c4cae9;font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+details{padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:#c4cae9;margin-top:8px}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
+code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.92em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><path d="M3 12.5h18"/></svg></span>Sollicitatie-assistent</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div>
+    <h1>Je eigen sollicitatie-assistent in Claude</h1>
+    <p>Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.</p>
+    <div class="row"><a class="btn p" href="#installeren">Installeren in 5 minuten</a><a class="btn" href="#functies">Wat kan het?</a></div>
+  </div>
+  <div><img class="shot" src="img/start.jpg" alt="Startscherm van de sollicitatie-assistent met stappenplan, voortgang en actiepunten" width="1186" height="852"><p class="cap">Voorbeeldgegevens</p></div>
+</div>
+
+<section>
+  <h2>Wat heb je nodig?</h2>
+  <div class="need">
+    <div class="glass"><b>Een Claude-account</b><span>Met een betaald abonnement (Pro of hoger), want de dagelijkse taken zijn geplande taken in Claude.</span></div>
+    <div class="glass"><b>Gmail</b><span>Voor de concepten en het bijhouden van je sollicitaties. Je koppelt het in Claude, niet in deze app.</span></div>
+    <div class="glass"><b>Je cv en een motivatiebrief</b><span>Als PDF, Word of tekst. De brief is de basis voor elke sollicitatie.</span></div>
+  </div>
+</section>
+
+<section id="installeren">
+  <h2>Installeren</h2>
+  <p class="lead">Je krijgt je eigen exemplaar van de app in je eigen Claude-account. Daardoor werkt alles met jouw Gmail en jouw Claude, en ziet niemand anders je gegevens.</p>
+  <div class="steps">
+    <div class="step glass"><div class="num">1</div><div><h3>Laat Claude de app installeren</h3>
+      <p>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">een nieuwe chat op claude.ai</a>, plak deze opdracht en verstuur hem. Claude haalt de app hier op, zet hem als jouw eigen artifact klaar en geeft je de link. Bewaar die link (of pin de app).</p>
+      <pre id="installPrompt">Installeer de Sollicitatie-assistent als mijn eigen Claude-app.
+
+1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o sollicitatie-assistent.html
+   Lees het hele bestand door voordat je het publiceert.
+2. Publiceer het als een nieuw, privé artifact met de titel "Sollicitatie-assistent" (icoon: briefcase).
+3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
+   {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
+   - db en user: mijn eigen privé-opslag in de app
+   - sample: Claude schrijft brieven en past mijn cv aan
+   - downloads: cv en brief als PDF downloaden
+   - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
+   - Claude Code Remote: de geplande taken aanmaken (dagelijkse check en online klussen)
+4. Vervang in de pagina de tekst __SLUG__ door de slug van het nieuwe artifact en __URL__ door de link ervan (https://claude.ai/artifact/…), en publiceer die wijziging.
+5. Geef me de link naar mijn app.</pre>
+      <div class="copy"><button class="btn v" type="button" id="cpInstall">Opdracht kopiëren</button><span class="ok" id="cpOk" aria-live="polite"></span></div>
+    </div></div>
+    <div class="step glass"><div class="num">2</div><div><h3>Koppel Gmail in Claude</h3>
+      <ol><li>Ga in Claude naar <b>Plugins</b> (<a href="https://claude.ai/plugins" target="_blank" rel="noopener">claude.ai/plugins</a>).</li><li>Zoek <b>Gmail</b>, klik <b>Verbinden</b> en log in met je Google-account.</li><li>Open je app en klik bij stap 2 op <b>Test Gmail</b>. Kies <b>Toestaan</b> als Claude om toestemming vraagt.</li></ol>
+    </div></div>
+    <div class="step glass"><div class="num">3</div><div><h3>Vul je profiel in</h3>
+      <p>Bij <b>Profiel</b>: wat voor werk je zoekt, bij welke organisaties, in welke regio en op welk niveau. Voeg eventueel een paar voorbeeldvacatures toe die je leuk vindt: dan weet Claude nog beter waar hij op moet letten.</p>
+    </div></div>
+    <div class="step glass"><div class="num">4</div><div><h3>Upload je cv en motivatiebrief</h3>
+      <p>Bij <b>Cv &amp; brief</b>. Claude zet je cv in een nette opmaak. Klopt er iets niet, pas het dan zelf aan in het tekstvak of typ wat er anders moet.</p>
+    </div></div>
+    <div class="step glass"><div class="num">5</div><div><h3>Zet de automatische taken aan</h3>
+      <p>Bij <b>Automatisch</b>: kies je tijdstip (standaard 08:00) en klik op <b>Dagelijkse check aanzetten</b>. Dit maakt twee geplande taken in je Claude-account. Vraagt een taak later om goedkeuring, open dan <a href="https://claude.ai/scheduled-task" target="_blank" rel="noopener">claude.ai/scheduled-task</a>, open de taak en kies bij Permissions <b>Automatically approve</b>.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="functies">
+  <h2>Wat kan het?</h2>
+  <div class="feat">
+    <div class="fc glass"><h3>Dagelijks vacatures</h3><p>Elke ochtend zoekt Claude op vacaturesites en bij je voorkeursorganisaties naar nieuwe vacatures die passen bij je profiel en voorbeeldvacatures. Je krijgt een melding.</p></div>
+    <div class="fc glass"><h3>Motivatiebrief schrijven</h3><p>Klik op een vacature en kies Schrijf motivatiebrief. Je algemene brief is de basis; Claude koppelt je ervaring aan wat de werkgever vraagt. Aanpassen met één zin, downloaden als PDF.</p></div>
+    <div class="fc glass"><h3>Cv aanpassen</h3><p>Per vacature een subtiel aangepaste versie: profieltekst en volgorde afgestemd, zonder dingen te verzinnen. Je basis-cv blijft gewoon staan.</p></div>
+    <div class="fc glass"><h3>Bedrijven zoeken</h3><p>Zoek organisaties op afstand, type werkgever, grootte en sector, met bij elk bedrijf een korte uitleg wat het doet.</p></div>
+    <div class="fc glass"><h3>Vacatures scannen</h3><p>Bij een bedrijf kijkt Claude op de vacaturepagina of er iets voor jou tussen zit. Gevonden vacatures komen onder het bedrijf en bij Vacatures.</p></div>
+    <div class="fc glass"><h3>Open sollicitatie</h3><p>Claude zoekt het juiste e-mailadres, schrijft een open sollicitatie op basis van je brief en cv, en zet hem met je cv als bijlage in je Gmail-concepten.</p></div>
+    <div class="fc glass"><h3>Status bijhouden</h3><p>Elke dag leest Claude je verstuurde en ontvangen mail over sollicitaties en werkt de status bij: verstuurd, gesprek, aanbod of afgewezen.</p></div>
+  </div>
+  <div class="shots" style="margin-top:22px">
+    <div><img class="shot" src="img/vacatures.jpg" alt="Overzicht van gevonden vacatures met match-score" width="1186" height="852" loading="lazy"><p class="cap">Vacatures (voorbeeldgegevens)</p></div>
+    <div><img class="shot" src="img/sollicitaties.jpg" alt="Overzicht van sollicitaties met status" width="1186" height="852" loading="lazy"><p class="cap">Sollicitaties (voorbeeldgegevens)</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Vragen</h2>
+  <details class="glass"><summary>Wordt er ooit iets verstuurd zonder mij?</summary><p>Nee. De app maakt alleen concepten in je Gmail. Je controleert en verstuurt ze zelf.</p></details>
+  <details class="glass"><summary>Wie ziet mijn gegevens?</summary><p>Alleen jij. Je installeert je eigen exemplaar in je eigen Claude-account; je profiel, cv, brief en sollicitaties staan in de privé-opslag van dat exemplaar.</p></details>
+  <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: koppelingen zoals Gmail en geplande taken werken alleen in je eigen exemplaar. Daarom installeer je hem zelf via stap 1.</p></details>
+  <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn Sollicitatie-assistent bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang __SLUG__ en __URL__ door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.</code> Je gegevens blijven bewaard.</p></details>
+  <details class="glass"><summary>Waarom duurt online zoeken een paar minuten?</summary><p>Bedrijven online zoeken, vacatures scannen en e-mailadressen vinden doet een aparte Claude-taak op de achtergrond die echt op internet zoekt. Het resultaat verschijnt vanzelf in de app.</p></details>
+</section>
+</main>
+<footer class="wrap">Gemaakt met Claude. De app draait volledig in je eigen Claude-account; deze pagina bewaart niets.</footer>
+<script>
+{const b=document.getElementById("cpInstall"),ok=document.getElementById("cpOk");b.addEventListener("click",async()=>{const t=document.getElementById("installPrompt").textContent;try{await navigator.clipboard.writeText(t);ok.textContent="Gekopieerd. Plak hem nu in een nieuwe chat op claude.ai."}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("installPrompt"));getSelection().removeAllRanges();getSelection().addRange(r);ok.textContent="Geselecteerd: kopieer met Ctrl/Cmd+C."}})}
+</script>
+</body>
+</html>
