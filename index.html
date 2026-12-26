@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sollicitatie-assistent voor Claude</title>
-<meta name="description" content="Installeer je eigen sollicitatie-assistent in Claude: dagelijks vacatures, motivatiebrieven, cv aanpassen per vacature, bedrijven zoeken en open sollicitaties klaarzetten in Gmail.">
+<title>VacaTurbo voor Claude</title>
+<meta name="description" content="Installeer je eigen VacaTurbo in Claude: dagelijks vacatures, motivatiebrieven, cv aanpassen per vacature, bedrijven zoeken en open sollicitaties klaarzetten in Gmail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -28,7 +28,7 @@ header{padding:22px 0}
 .hero h1{font-size:clamp(36px,5.4vw,56px)}
 .hero p{color:#c9cff0;margin-top:16px;font-size:17.5px;max-width:52ch}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.shot{border-radius:16px;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45);width:100%;display:block}
+.shot{height:auto;border-radius:16px;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45);width:100%;display:block}
 .cap{color:var(--mut);font-size:13px;margin-top:8px}
 section{padding:40px 0}
 section>h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
@@ -61,16 +61,16 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
 </style>
 </head>
 <body>
-<header class="wrap"><div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><path d="M3 12.5h18"/></svg></span>Sollicitatie-assistent</div></header>
+<header class="wrap"><div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1430" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/><path d="M3 12.5h18"/></svg></span>VacaTurbo</div></header>
 
 <main class="wrap">
 <div class="hero">
   <div>
-    <h1>Je eigen sollicitatie-assistent in Claude</h1>
+    <h1>Je eigen VacaTurbo in Claude</h1>
     <p>Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.</p>
     <div class="row"><a class="btn p" href="#installeren">Installeren in 5 minuten</a><a class="btn" href="#functies">Wat kan het?</a></div>
   </div>
-  <div><img class="shot" src="img/start.jpg" alt="Startscherm van de sollicitatie-assistent met stappenplan, voortgang en actiepunten" width="1186" height="852"><p class="cap">Voorbeeldgegevens</p></div>
+  <div><img class="shot" src="img/start.jpg" alt="Startscherm van VacaTurbo met stappenplan, voortgang en actiepunten" width="1186" height="852"><p class="cap">Voorbeeldgegevens</p></div>
 </div>
 
 <section>
@@ -88,11 +88,11 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <div class="steps">
     <div class="step glass"><div class="num">1</div><div><h3>Laat Claude de app installeren</h3>
       <p>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">een nieuwe chat op claude.ai</a>, plak deze opdracht en verstuur hem. Claude haalt de app hier op, zet hem als jouw eigen artifact klaar en geeft je de link. Bewaar die link (of pin de app).</p>
-      <pre id="installPrompt">Installeer de Sollicitatie-assistent als mijn eigen Claude-app.
+      <pre id="installPrompt">Installeer VacaTurbo als mijn eigen Claude-app.
 
-1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o sollicitatie-assistent.html
+1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o vacaturbo.html
    Lees het hele bestand door voordat je het publiceert.
-2. Publiceer het als een nieuw, privé artifact met de titel "Sollicitatie-assistent" (icoon: briefcase).
+2. Publiceer het als een nieuw, privé artifact met de titel "VacaTurbo" (icoon: briefcase).
 3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
    {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
    - db en user: mijn eigen privé-opslag in de app
@@ -141,7 +141,7 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <details class="glass"><summary>Wordt er ooit iets verstuurd zonder mij?</summary><p>Nee. De app maakt alleen concepten in je Gmail. Je controleert en verstuurt ze zelf.</p></details>
   <details class="glass"><summary>Wie ziet mijn gegevens?</summary><p>Alleen jij. Je installeert je eigen exemplaar in je eigen Claude-account; je profiel, cv, brief en sollicitaties staan in de privé-opslag van dat exemplaar.</p></details>
   <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: koppelingen zoals Gmail en geplande taken werken alleen in je eigen exemplaar. Daarom installeer je hem zelf via stap 1.</p></details>
-  <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn Sollicitatie-assistent bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang __SLUG__ en __URL__ door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.</code> Je gegevens blijven bewaard.</p></details>
+  <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn VacaTurbo bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang __SLUG__ en __URL__ door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.</code> Je gegevens blijven bewaard.</p></details>
   <details class="glass"><summary>Waarom duurt online zoeken een paar minuten?</summary><p>Bedrijven online zoeken, vacatures scannen en e-mailadressen vinden doet een aparte Claude-taak op de achtergrond die echt op internet zoekt. Het resultaat verschijnt vanzelf in de app.</p></details>
 </section>
 </main>

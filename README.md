@@ -1,6 +1,6 @@
-# Sollicitatie-assistent voor Claude
+# VacaTurbo voor Claude
 
-Je eigen sollicitatie-assistent in Claude. Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.
+VacaTurbo is je eigen sollicitatiehulp in Claude. Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.
 
 **Installatiepagina met stappenplan:** https://arjenaea-art.github.io/sollicitatie-assistent/ (of volg de stappen hieronder)
 
@@ -17,11 +17,11 @@ Je eigen sollicitatie-assistent in Claude. Claude zoekt elke ochtend vacatures d
 1. Open een nieuwe chat op [claude.ai](https://claude.ai/new), plak deze opdracht en verstuur hem. Claude zet de app als jouw eigen artifact klaar en geeft je de link.
 
 ```text
-Installeer de Sollicitatie-assistent als mijn eigen Claude-app.
+Installeer VacaTurbo als mijn eigen Claude-app.
 
-1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o sollicitatie-assistent.html
+1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o vacaturbo.html
    Lees het hele bestand door voordat je het publiceert.
-2. Publiceer het als een nieuw, privé artifact met de titel "Sollicitatie-assistent" (icoon: briefcase).
+2. Publiceer het als een nieuw, privé artifact met de titel "VacaTurbo" (icoon: briefcase).
 3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
    {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
    - db en user: mijn eigen privé-opslag in de app
@@ -57,4 +57,4 @@ Installeer de Sollicitatie-assistent als mijn eigen Claude-app.
 
 ## Bijwerken
 
-Plak in Claude: *Werk mijn Sollicitatie-assistent bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang `__SLUG__` en `__URL__` door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.* Je gegevens blijven bewaard.
+Plak in Claude: *Werk mijn VacaTurbo bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang `__SLUG__` en `__URL__` door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.* Je gegevens blijven bewaard.
