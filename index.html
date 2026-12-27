@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VacaTurbo voor Claude</title>
-<meta name="description" content="Installeer je eigen VacaTurbo in Claude: dagelijks vacatures, motivatiebrieven, cv aanpassen per vacature, bedrijven zoeken en open sollicitaties klaarzetten in Gmail.">
+<meta name="description" content="Installeer je eigen VacaTurbo in Claude: dagelijks vacatures, motivatiebrieven, bedrijven zoeken en open sollicitaties klaarzetten in Gmail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -67,7 +67,7 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
 <div class="hero">
   <div>
     <h1>Je eigen VacaTurbo in Claude</h1>
-    <p>Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.</p>
+    <p>Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.</p>
     <div class="row"><a class="btn p" href="#installeren">Installeren in 5 minuten</a><a class="btn" href="#functies">Wat kan het?</a></div>
   </div>
   <div><img class="shot" src="img/start.jpg" alt="Startscherm van VacaTurbo met stappenplan, voortgang en actiepunten" width="1186" height="852"><p class="cap">Voorbeeldgegevens</p></div>
@@ -98,7 +98,7 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
 3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
    {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
    - db en user: mijn eigen privé-opslag in de app
-   - sample: Claude schrijft brieven en past mijn cv aan
+   - sample: Claude schrijft brieven
    - downloads: cv en brief als PDF downloaden
    - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
    - Claude Code Remote: mijn automatische taak aanmaken, terugvinden en starten
@@ -112,7 +112,7 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
       <p>Bij <b>Profiel</b>: wat voor werk je zoekt, bij welke organisaties, in welke regio en op welk niveau. Voeg eventueel een paar voorbeeldvacatures toe die je leuk vindt: dan weet Claude nog beter waar hij op moet letten.</p>
     </div></div>
     <div class="step glass"><div class="num">4</div><div><h3>Upload je cv en motivatiebrief</h3>
-      <p>Bij <b>Cv &amp; brief</b>. Claude zet je cv in een nette opmaak. Klopt er iets niet, pas het dan zelf aan in het tekstvak of typ wat er anders moet.</p>
+      <p>Bij <b>Cv &amp; brief</b>. Je cv gaat precies zoals je hem uploadt mee als bijlage. Upload hem bij voorkeur als PDF.</p>
     </div></div>
     <div class="step glass"><div class="num">5</div><div><h3>Zet de automatische taak aan</h3>
       <p>Bij <b>Automatisch</b>: kies je tijdstip (standaard 08:00) en klik op <b>Automatische taak aanzetten</b>. Dat maakt één geplande taak in je Claude-account: elke dag nieuwe vacatures en je mail, en tussendoor de online klussen die je in de app geeft. Mag de app de taak niet zelf aanmaken, dan toont hij meteen drie korte stappen om hem zelf te maken op <a href="https://claude.ai/scheduled-task" target="_blank" rel="noopener">claude.ai/scheduled-task</a> (naam en opdracht kopieer je met één klik). Daarna vindt de app de taak vanzelf.</p>
@@ -125,7 +125,6 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <div class="feat">
     <div class="fc glass"><h3>Dagelijks vacatures</h3><p>Elke ochtend zoekt Claude op vacaturesites en bij je voorkeursorganisaties naar nieuwe vacatures die passen bij je profiel en voorbeeldvacatures. Je krijgt een melding.</p></div>
     <div class="fc glass"><h3>Motivatiebrief schrijven</h3><p>Klik op een vacature en kies Schrijf motivatiebrief. Je algemene brief is de basis; Claude koppelt je ervaring aan wat de werkgever vraagt. Aanpassen met één zin, downloaden als PDF.</p></div>
-    <div class="fc glass"><h3>Cv aanpassen</h3><p>Per vacature een subtiel aangepaste versie: profieltekst en volgorde afgestemd, zonder dingen te verzinnen. Je basis-cv blijft gewoon staan.</p></div>
     <div class="fc glass"><h3>Bedrijven zoeken</h3><p>Zoek organisaties op afstand, type werkgever, grootte en sector, met bij elk bedrijf een korte uitleg wat het doet.</p></div>
     <div class="fc glass"><h3>Vacatures scannen</h3><p>Bij een bedrijf kijkt Claude op de vacaturepagina of er iets voor jou tussen zit. Gevonden vacatures komen onder het bedrijf en bij Vacatures.</p></div>
     <div class="fc glass"><h3>Open sollicitatie</h3><p>Claude zoekt het juiste e-mailadres, schrijft een open sollicitatie op basis van je brief en cv, en zet hem met je cv als bijlage in je Gmail-concepten.</p></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VacaTurbo</title>
-<meta name="claude:search" content="VacaTurbo, je persoonlijke sollicitatiehulp in een donkere app-stijl: vul je profiel in, upload je cv en motivatiebrief, en laat Claude dagelijks vacatures zoeken, motivatiebrieven schrijven, je cv per vacature aanpassen, bedrijven zoeken met filters en open sollicitaties klaarzetten in Gmail. Houdt ook de status van je sollicitaties bij uit je mail. Lijkt op een job-tracker of sollicitatie-CRM met stappenplan.">
+<meta name="claude:search" content="VacaTurbo, je persoonlijke sollicitatiehulp in een donkere app-stijl: vul je profiel in, upload je cv en motivatiebrief, en laat Claude dagelijks vacatures zoeken, motivatiebrieven schrijven, bedrijven zoeken met filters en open sollicitaties klaarzetten in Gmail. Houdt ook de status van je sollicitaties bij uit je mail. Lijkt op een job-tracker of sollicitatie-CRM met stappenplan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -150,7 +150,7 @@ main .wrap{padding-block:26px 90px}
   <div class="glass hero">
     <div>
       <h1 id="hello">Welkom bij VacaTurbo</h1>
-      <p>Claude zoekt elke dag vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature subtiel aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Er wordt nooit iets verstuurd zonder jou: alles komt klaar te staan in je Gmail-concepten.</p>
+      <p>Claude zoekt elke dag vacatures die bij je passen, schrijft motivatiebrieven, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Er wordt nooit iets verstuurd zonder jou: alles komt klaar te staan in je Gmail-concepten.</p>
     </div>
     <div class="prog">
       <div class="lbl"><span>Je setup</span><b id="progPct">0%</b></div>
@@ -177,7 +177,7 @@ main .wrap{padding-block:26px 90px}
     <div class="step glass" data-k="profiel"><div class="circ">3</div><div><h3>Vul je profiel in</h3>
       <p>Wat voor werk zoek je, bij welke organisaties, in welke regio en op welk niveau? Hoe concreter, hoe beter de vacatures.</p><div class="st"></div></div><div class="act"><a class="btn s" href="#profiel">Naar profiel</a></div></div>
     <div class="step glass" data-k="cv"><div class="circ">4</div><div><h3>Upload je cv en motivatiebrief</h3>
-      <p>Claude zet je cv in een nette opmaak die je zelf kunt aanpassen. Je algemene motivatiebrief is de basis voor elke brief en open sollicitatie.</p><div class="st"></div></div><div class="act"><a class="btn s" href="#cv">Uploaden</a></div></div>
+      <p>Je cv gaat ongewijzigd mee als bijlage. Je algemene motivatiebrief is de basis voor elke brief en open sollicitatie.</p><div class="st"></div></div><div class="act"><a class="btn s" href="#cv">Uploaden</a></div></div>
     <div class="step glass" data-k="voorbeeld"><div class="circ">5</div><div><h3>Voorbeeldvacatures toevoegen <span class="tag">optioneel</span></h3>
       <p>Vacatures die je leuk vindt helpen Claude begrijpen waar hij elke dag naar moet zoeken.</p><div class="st"></div></div><div class="act"><a class="btn s" href="#profiel-voorbeelden">Toevoegen</a></div></div>
     <div class="step glass" data-k="auto"><div class="circ">6</div><div><h3>Zet de automatische taak aan</h3>
@@ -285,35 +285,12 @@ details.fmt summary{cursor:pointer}
 details.fmt pre{white-space:pre-wrap;background:rgba(10,14,34,.5);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0 0;font-size:12.5px}
 </style>
 <section class="view" id="v-cv" hidden>
-  <div class="vh"><div><h1>Cv &amp; motivatiebrief</h1><p>Upload je cv: Claude zet hem in een nette opmaak. Pas hem zelf aan in het tekstvak, of vertel Claude wat je anders wilt. Dit is je basis-cv; per vacature maak je er een aangepaste versie van.</p></div></div>
+  <div class="vh"><div><h1>Cv &amp; motivatiebrief</h1><p>Upload je cv en je algemene motivatiebrief. Je cv gaat precies zoals je hem uploadt mee als bijlage; Claude leest hem alleen om brieven te schrijven.</p></div></div>
   <div class="card glass">
     <div class="row" style="justify-content:space-between"><h2>Je cv</h2><span class="hint" id="cvInfo"></span></div>
-    <div class="drop" id="dropCv"><div class="file"><input type="file" id="fCv" accept=".pdf,.docx,.txt,.md" aria-label="Cv uploaden"><span class="hint">PDF, Word (.docx) of tekst</span></div><div class="msg" id="cvMsg"></div></div>
-    <div class="ins"><input id="cvIns" placeholder="Wat wil je veranderen? Bijv. 'zet mijn stage bovenaan' of 'maak het profiel korter'"><button class="btn v" type="button" id="cvInsBtn">Laat Claude aanpassen</button></div>
-    <ul class="chg" id="cvChg"></ul>
-    <div class="ed">
-      <label>Tekst <span class="hint">wordt automatisch opgeslagen</span><textarea id="cvMd" spellcheck="false" placeholder="Upload je cv hierboven, of plak hier je cv-tekst."></textarea></label>
-      <div style="display:grid;gap:6px"><span style="font-size:14px;font-weight:500;color:#d6dbf5">Voorbeeld</span><div class="paper" id="cvPrev"></div></div>
-    </div>
-    <div class="row"><button class="btn p" type="button" id="cvPdf">Download als PDF</button><button class="btn" type="button" id="cvUndo" disabled>Ongedaan maken</button><button class="btn" type="button" id="cvFormat">Opmaak opnieuw laten maken</button></div>
-    <details class="fmt"><summary>Hoe werkt de opmaak?</summary><pre># Je naam
-Kop, bijv. Projectcoördinator
-e-mail · telefoon · woonplaats
-
-## Profiel
-Twee of drie zinnen over jezelf.
-
-## Werkervaring
-### Functie — Organisatie
-Plaats | jan 2023 – heden
-- Wat je deed of bereikte
-
-## Opleiding
-### Opleiding — Instelling
-2020 – 2023
-
-## Vaardigheden
-- Vaardigheid</pre></details>
+    <div class="drop" id="dropCv"><div class="file"><input type="file" id="fCv" accept=".pdf,.docx,.txt,.md" aria-label="Cv uploaden"><span class="hint">PDF (aanbevolen), Word (.docx) of tekst</span></div><div class="msg" id="cvMsg"></div></div>
+    <div class="row"><button class="btn s" type="button" id="cvDl" disabled>Download je cv</button></div>
+    <details class="fmt"><summary>Tekst die Claude uit je cv leest</summary><pre id="cvTxt" style="white-space:pre-wrap"></pre></details>
   </div>
   <div class="card glass">
     <div class="row" style="justify-content:space-between"><h2>Je algemene motivatiebrief</h2><span class="hint" id="briefInfo"></span></div>
@@ -341,7 +318,7 @@ details.add .in{display:grid;gap:10px;margin-top:12px}
 .search{flex:1 1 220px;width:auto}
 </style>
 <section class="view" id="v-vacatures" hidden>
-  <div class="vh"><div><h1>Vacatures</h1><p>Gevonden door de dagelijkse check, door een scan bij een bedrijf, of door jou toegevoegd. Klik op een vacature om een motivatiebrief te schrijven of je cv aan te passen.</p></div><span class="hint" id="vacInfo"></span></div>
+  <div class="vh"><div><h1>Vacatures</h1><p>Gevonden door de dagelijkse check, door een scan bij een bedrijf, of door jou toegevoegd. Klik op een vacature om een motivatiebrief te schrijven en hem klaar te zetten in Gmail.</p></div><span class="hint" id="vacInfo"></span></div>
   <div class="row"><div class="seg" id="vacSeg"><button data-f="nieuw" aria-pressed="true">Nieuw</button><button data-f="bewaard">Bewaard</button><button data-f="bezig">Mee bezig</button><button data-f="alle">Alles</button><button data-f="verborgen">Verborgen</button></div><input type="search" class="search" id="vacQ" placeholder="Zoek op titel, werkgever of plaats" aria-label="Zoek vacatures"></div>
   <details class="add glass"><summary>Zelf een vacature toevoegen</summary>
     <div class="in"><label>Plak de vacaturetekst en de link<textarea id="vacPaste" style="min-height:140px"></textarea></label><div class="row"><button class="btn v s" id="vacAdd" type="button">Toevoegen</button><span class="msg" id="vacAddMsg"></span></div></div>
@@ -495,11 +472,11 @@ dialog::backdrop{background:rgba(6,9,24,.7);backdrop-filter:blur(3px)}
 <dialog id="dVac">
   <div class="dhead"><button class="close" type="button" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2 id="dvT">Vacature</h2><div class="row" id="dvSub"></div>
-    <div class="seg" id="dvTabs"><button data-t="info" aria-pressed="true">Overzicht</button><button data-t="brief">Motivatiebrief</button><button data-t="cv">Cv aanpassen</button><button data-t="mail">Versturen</button></div>
+    <div class="seg" id="dvTabs"><button data-t="info" aria-pressed="true">Overzicht</button><button data-t="brief">Motivatiebrief</button><button data-t="mail">Versturen</button></div>
   </div>
   <div class="dlg">
     <section data-t="info" style="display:grid;gap:16px">
-      <div class="big2"><button class="bigb" type="button" id="dvGoBrief"><b>Schrijf motivatiebrief</b><span>Op basis van je algemene brief, je cv en deze vacature.</span></button><button class="bigb v" type="button" id="dvGoCv"><b>Pas cv aan</b><span>Subtiel afgestemd op deze vacature; je origineel blijft grotendeels intact.</span></button></div>
+      <div class="big2"><button class="bigb" type="button" id="dvGoBrief"><b>Schrijf motivatiebrief</b><span>Op basis van je algemene brief, je cv en deze vacature.</span></button><button class="bigb v" type="button" id="dvGoMail"><b>Zet klaar in Gmail</b><span>Concept met je brief en je cv als bijlagen. Je verstuurt het zelf.</span></button></div>
       <dl class="kv" id="dvKv" style="margin:0"></dl>
       <details class="glass" style="padding:12px 16px" id="dvEdit"><summary style="cursor:pointer;font-weight:600">Gegevens aanpassen</summary>
         <div class="g2" style="margin-top:12px"><label>Functietitel<input id="dvE-titel"></label><label>Werkgever<input id="dvE-werkgever"></label><label>Plaats<input id="dvE-plaats"></label><label>E-mailadres voor sollicitaties<input id="dvE-contact" type="email"></label><label>Link naar de vacature<input id="dvE-link" type="url" placeholder="https://"></label><label>Sluitingsdatum<input id="dvE-sluit" type="date"></label></div></details>
@@ -513,18 +490,11 @@ dialog::backdrop{background:rgba(6,9,24,.7);backdrop-filter:blur(3px)}
       <textarea id="dvBrief" style="min-height:420px" placeholder="Hier komt je motivatiebrief."></textarea>
       <div class="ins"><input id="dvBriefIns" placeholder="Wat wil je anders? Bijv. korter, formeler, noem mijn bijbaan"><button class="btn v" type="button" id="dvBriefInsBtn">Pas aan</button></div>
     </section>
-    <section data-t="cv" hidden style="display:grid;gap:14px">
-      <div class="msg" id="dvCvMsg"></div>
-      <div class="row"><button class="btn p" type="button" id="dvCvGen">Pas cv aan op deze vacature</button><button class="btn s" type="button" id="dvCvPdf">Download PDF</button><button class="btn s x" type="button" id="dvCvReset">Terug naar basis-cv</button></div>
-      <ul class="chg" id="dvCvChg"></ul>
-      <div class="ins"><input id="dvCvIns" placeholder="Wat wil je nog veranderen? Bijv. 'noem Excel bij vaardigheden'"><button class="btn v" type="button" id="dvCvInsBtn">Pas aan</button></div>
-      <div class="ed"><textarea id="dvCv" spellcheck="false" placeholder="Klik op 'Pas cv aan op deze vacature'."></textarea><div class="paper" id="dvCvPrev"></div></div>
-    </section>
     <section data-t="mail" hidden style="display:grid;gap:14px">
-      <p class="hint" style="font-size:14px">Maakt een concept in je Gmail met je motivatiebrief en cv als PDF-bijlagen. Je verstuurt het zelf vanuit Gmail.</p>
+      <p class="hint" style="font-size:14px">Maakt een concept in je Gmail met je motivatiebrief (PDF) en je cv als bijlagen. Je verstuurt het zelf vanuit Gmail.</p>
       <div class="g2"><label>Aan<input id="dvAan" type="email" placeholder="sollicitatie@werkgever.nl"></label><label>Onderwerp<input id="dvOnd"></label></div>
       <label>Mail<textarea id="dvMail" style="min-height:200px" placeholder="Korte begeleidende mail. Wordt meegeschreven met je motivatiebrief."></textarea></label>
-      <div class="row"><label style="display:flex;gap:9px;align-items:center;font-weight:500"><input type="checkbox" id="dvAttB" checked>Motivatiebrief als PDF</label><label style="display:flex;gap:9px;align-items:center;font-weight:500"><input type="checkbox" id="dvAttC" checked>Cv als PDF <span class="hint" id="dvCvWhich"></span></label></div>
+      <div class="row"><label style="display:flex;gap:9px;align-items:center;font-weight:500"><input type="checkbox" id="dvAttB" checked>Motivatiebrief als PDF</label><label style="display:flex;gap:9px;align-items:center;font-weight:500"><input type="checkbox" id="dvAttC" checked>Je cv</label></div>
       <div class="row"><button class="btn p" type="button" id="dvDraft">Maak concept in Gmail</button><button class="btn s" type="button" id="dvMailGen">Schrijf mail</button><span class="msg" id="dvMailMsg"></span></div>
     </section>
   </div>
@@ -552,7 +522,7 @@ dialog::backdrop{background:rgba(6,9,24,.7);backdrop-filter:blur(3px)}
 <script>
 {
 /* ============ config ============ */
-const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.1.2";
+const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.2.0";
 const REPO="https://github.com/arjenaea-art/sollicitatie-assistent",PAGES="https://arjenaea-art.github.io/sollicitatie-assistent/";
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",MAMMOTH="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const GM="Gmail",CR="Claude Code Remote";
@@ -573,12 +543,11 @@ const ic=(n)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const FEATS=[
  ["search","Dagelijks vacatures","Elke ochtend zoekt Claude nieuwe vacatures die passen bij je profiel en voorbeeldvacatures, en zet ze bij Vacatures. Je krijgt een melding.","Zet aan bij Automatisch en kies je tijdstip."],
  ["doc","Motivatiebrief schrijven","Klik op een vacature en kies Schrijf motivatiebrief. Claude gebruikt je algemene brief als basis en koppelt je ervaring aan de eisen.","Pas aan met een korte opdracht, kopieer of download als PDF."],
- ["cv","Cv aanpassen","Per vacature een subtiel aangepaste versie: profieltekst en volgorde afgestemd, zonder nieuwe feiten. Je basis-cv pas je aan bij Cv & brief.","Typ zelf in het tekstvak of vertel Claude wat er anders moet."],
  ["bld","Bedrijven zoeken","Zoek organisaties op afstand, type werkgever, grootte en sector. Bij elk bedrijf staat kort wat het doet.","Snel uit Claude's kennis, of online voor actuele resultaten."],
  ["scan","Vacatures scannen","Bij een bedrijf zoekt de assistent op de vacaturepagina naar functies die bij je passen. Ze verschijnen onder het bedrijf en bij Vacatures.","Duurt een paar minuten; je hoeft niet te wachten."],
  ["mail","Open sollicitatie","De assistent zoekt het juiste e-mailadres, schrijft een open sollicitatie op basis van je brief en cv, en zet hem met je cv als bijlage in je Gmail-concepten.","Controleer en verstuur zelf vanuit Gmail."],
  ["bell","Status bijhouden","De dagelijkse check leest je verstuurde en ontvangen mail over sollicitaties en werkt de status bij: verstuurd, gesprek, aanbod of afgewezen.","Of klik op Mail nu checken bij Sollicitaties."]];
-const S={db:null,user:null,uid:null,base:"",mcp:null,sample:null,dl:null,owner:true,prof:{},cv:{},brief:{},vb:{},meta:{},vac:[],bed:[],sol:[],job:[],vf:"nieuw",vq:"",bf:"alle",bq:"",sf:null,sq:"",cur:null,auto:new Set(),done:new Set(),cvHist:[],loaded:{}};
+const S={db:null,user:null,uid:null,base:"",mcp:null,sample:null,dl:null,owner:true,prof:{},cv:{},brief:{},vb:{},meta:{},vac:[],bed:[],sol:[],job:[],vf:"nieuw",vq:"",bf:"alle",bq:"",sf:null,sq:"",cur:null,auto:new Set(),done:new Set(),loaded:{}};
 
 /* ============ helpers ============ */
 const $=id=>document.getElementById(id);
@@ -697,7 +666,7 @@ function fillProf(){const p=S.prof;for(const k of PF)setVal($("p-"+k),p[k]||(k==
  $("a-vac").checked=p.dagVacatures!==false;$("a-mail").checked=p.dagMail!==false;$("a-concept").checked=!!p.autoConcept;setVal($("a-tijd"),p.checkTijd||"08:00");
  setVal($("f-plaats"),$("f-plaats").value||p.woonplaats||"")}
 const profBrief=()=>{const p=S.prof;return{naam:p.naam,niveau:p.niveau,opleiding:p.opleiding,woonplaats:p.woonplaats,richtingen:p.richtingen,organisaties:p.bedrijven,soortWerkgever:p.sectoren,regio:p.regio,uren:p.uren,uitsluiten:p.uitsluiten,extra:p.extra,zoekprofielUitVoorbeelden:S.vb.zoekprofiel||""}};
-const cvText=()=>S.cv.md||S.cv.tekst||"";
+const cvText=()=>S.cv.tekst||S.cv.md||"";
 $("frmProf").addEventListener("submit",e=>{e.preventDefault();busy($("saveProf"),async()=>{const p={...S.prof};for(const k of PF)p[k]=$("p-"+k).value.trim();p.sectoren=[...document.querySelectorAll("#p-sectoren input:checked")].map(c=>c.value);p.bijgewerkt=new Date().toISOString();
  msg("profMsg","Opslaan…","",true);try{await S.db.doc(P("profiel")).set(p);msg("profMsg","Opgeslagen.","ok");toast("Profiel opgeslagen.","ok")}catch(err){msg("profMsg","Opslaan lukte niet. Probeer het opnieuw.","bad")}})});
 
@@ -713,27 +682,24 @@ wireDrop($("dropVb"),$("fVb"),async fs=>{const add=[];for(const f of fs){msg("vb
 $("vbList").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const it=[...(S.vb.items||[])];it.splice(+b.dataset.i,1);saveVb(it)});
 
 /* ============ cv & brief ============ */
-const CVFORMAT="Opmaakformaat (platte tekst):\n# Naam\nKop (functietitel of korte omschrijving)\ncontactgegevens op één regel, gescheiden door ' · '\n\n## Kopje (bijv. Profiel, Werkervaring, Opleiding, Vaardigheden, Talen, Overig)\n### Functie — Organisatie\nPlaats | periode\n- punt\n\nAlleen deze tekens voor opmaak: #, ##, ###, en '- ' voor punten. Geen ** of andere markdown.";
-function renderCv(){setVal($("cvMd"),S.cv.md||S.cv.tekst||"");if(!S.cv.md&&S.cv.tekst&&!$("cvMsg").textContent)msg("cvMsg","Dit is de tekst van je geüploade cv. Klik op 'Opmaak opnieuw laten maken' voor een nette opmaak.");$("cvPrev").innerHTML=cvHtml($("cvMd").value);
- $("cvInfo").textContent=S.cv.md?"Opgeslagen"+(S.cv.bestand?" · "+S.cv.bestand:"")+(S.cv.bijgewerkt?" · "+fd(S.cv.bijgewerkt):""):"";
- $("cvChg").innerHTML=(S.cv.wijzigingen||[]).map(x=>"<li>"+esc(x)+"</li>").join("");$("cvUndo").disabled=!S.cvHist.length;
+const CVFORMAT="Opmaakformaat (platte tekst):\n# Naam\nKop\ncontactgegevens\n\n## Kopje\n### Functie — Organisatie\nPlaats | periode\n- punt";
+const CVMIME={pdf:"application/pdf",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},CHUNK=240000;
+function renderCv(){$("cvTxt").textContent=cvText()||"Nog geen cv geüpload.";
+ $("cvInfo").textContent=cvText()?"Opgeslagen"+(S.cv.bestand?" · "+S.cv.bestand:"")+(S.cv.bijgewerkt?" · "+fd(S.cv.bijgewerkt):""):"";$("cvDl").disabled=!cvText();
  setVal($("briefTxt"),S.brief.tekst||"");$("briefInfo").textContent=S.brief.tekst?"Opgeslagen"+(S.brief.bestand?" · "+S.brief.bestand:"")+" · "+S.brief.tekst.length+" tekens":""}
 async function saveCv(fields){const d={...S.cv,...fields,bijgewerkt:today()};delete d.id;try{await S.db.doc(P("cv")).set(d);return true}catch(e){msg("cvMsg",e&&e.code==="quota_exceeded"?"Te groot om op te slaan.":"Opslaan lukte niet.","bad");return false}}
-async function formatCv(text){if(!S.sample)return text;const r=await ask("Zet deze cv-tekst om naar het opmaakformaat hieronder. Behoud ALLE inhoud en de oorspronkelijke formulering zo veel mogelijk; verzin niets, laat niets weg, herschrijf niet. Alleen structureren en opschonen (rare regelafbrekingen, dubbele spaties). Taal behouden. "+DATA+"\n\n"+CVFORMAT+"\n\nGeef alleen JSON: {\"md\":\"het cv in dit formaat\"}\n\nCV-TEKST:\n"+text.slice(0,20000));return String(r.md||text)}
-$("cvMd").addEventListener("input",()=>{$("cvPrev").innerHTML=cvHtml($("cvMd").value);saveCvTyped()});
-const saveCvTyped=debounce(async()=>{const v=$("cvMd").value;if(v===(S.cv.md||""))return;if(await saveCv({md:v.slice(0,30000)}))msg("cvMsg","Opgeslagen.","ok")},900);
-wireDrop($("dropCv"),$("fCv"),async([f])=>{msg("cvMsg","Tekst uit "+f.name+" halen…","",true);let t="";try{t=await readFile(f)}catch(e){msg("cvMsg","Kon "+f.name+" niet lezen. Plak de tekst zelf in het tekstvak.","bad");return}
- if(!t){msg("cvMsg","Geen tekst gevonden in "+f.name+". Is het een scan? Plak de tekst dan zelf.","bad");return}
- if(S.cv.md)S.cvHist.push(S.cv.md);let md=t;
- if(S.sample){msg("cvMsg","Claude maakt er een nette opmaak van…","",true);try{md=await formatCv(t)}catch(e){msg("cvMsg",sampErr(e)+" De tekst is zonder opmaak opgeslagen.","bad")}}
- if(await saveCv({tekst:t.slice(0,30000),md:md.slice(0,30000),bestand:f.name,wijzigingen:[]})){msg("cvMsg","Cv opgeslagen. Controleer het voorbeeld en pas aan waar nodig.","ok");toast("Cv opgeslagen.","ok")}});
-$("cvInsBtn").addEventListener("click",()=>busy($("cvInsBtn"),async()=>{const ins=$("cvIns").value.trim(),md=$("cvMd").value.trim();if(!ins){$("cvIns").focus();return}if(!md){msg("cvMsg","Upload of plak eerst je cv.","bad");return}
- msg("cvMsg","Claude past je cv aan…","",true);try{const r=await ask("Pas dit cv aan volgens de instructie van de eigenaar. Verander alleen wat de instructie vraagt; houd de rest letterlijk gelijk. Verzin geen ervaring, diploma's of cijfers. "+DATA+"\n\n"+CVFORMAT+"\n\nGeef alleen JSON: {\"md\":\"het volledige aangepaste cv\",\"wijzigingen\":[\"max 5 korte zinnen wat er veranderd is\"]}\n\nINSTRUCTIE: "+ins+"\n\nCV:\n"+md,"default");
-  if(!r.md)throw{};S.cvHist.push(md);if(await saveCv({md:String(r.md).slice(0,30000),wijzigingen:(r.wijzigingen||[]).map(String).slice(0,6)})){$("cvIns").value="";msg("cvMsg","Aangepast. Niet goed? Klik op Ongedaan maken.","ok")}}catch(e){msg("cvMsg",sampErr(e),"bad")}}));
-$("cvIns").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("cvInsBtn").click()}});
-$("cvUndo").addEventListener("click",async()=>{const prev=S.cvHist.pop();if(prev===undefined)return;if(await saveCv({md:prev,wijzigingen:[]}))msg("cvMsg","Teruggezet.","ok")});
-$("cvFormat").addEventListener("click",()=>busy($("cvFormat"),async()=>{const src=S.cv.tekst||$("cvMd").value;if(!src.trim()){msg("cvMsg","Upload eerst je cv.","bad");return}msg("cvMsg","Claude maakt de opmaak opnieuw…","",true);try{const md=await formatCv(src);S.cvHist.push($("cvMd").value);if(await saveCv({md,wijzigingen:[]}))msg("cvMsg","Opmaak vernieuwd vanuit je geüploade cv.","ok")}catch(e){msg("cvMsg",sampErr(e),"bad")}}));
-$("cvPdf").addEventListener("click",()=>busy($("cvPdf"),async()=>{const md=$("cvMd").value.trim();if(!md){msg("cvMsg","Er is nog geen cv.","bad");return}try{await savePdf(await cvPdf(md),"CV "+fname(S.prof.naam||parseCv(md).naam)+".pdf")}catch(e){msg("cvMsg","PDF maken lukte niet.","bad")}}));
+/* origineel cv-bestand in stukken opslaan, zodat het ongewijzigd als bijlage mee kan */
+async function storeCvFile(f){const ext=(f.name.split(".").pop()||"").toLowerCase(),mime=CVMIME[ext];if(!mime)return 0;if(f.size>3e6)throw{code:"too_big"};
+ const data=await b64(f),n=Math.ceil(data.length/CHUNK);for(let i=0;i<n;i++)await S.db.doc(P("lists","cvbestand","d"+i)).set({i,data:data.slice(i*CHUNK,(i+1)*CHUNK)});return n}
+async function cvFile(){const n=S.cv.delen|0;if(n>0&&S.cv.mime){try{const parts=[];for(let i=0;i<n;i++){const s=await S.db.doc(P("lists","cvbestand","d"+i)).get();if(!s.exists)throw{};parts.push(s.data().data)}
+  return{filename:S.cv.bestand||"CV.pdf",mimeType:S.cv.mime,content:parts.join("")}}catch(e){}}
+ const t=S.cv.md||cvText();if(!t)return null;return{filename:"CV "+fname(S.prof.naam)+".pdf",mimeType:"application/pdf",content:await b64(await cvPdf(t))}}
+function b64blob(c,m){const bin=atob(c),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:m})}
+wireDrop($("dropCv"),$("fCv"),async([f])=>{msg("cvMsg","Tekst uit "+f.name+" halen…","",true);let t="";try{t=await readFile(f)}catch(e){msg("cvMsg","Kon "+f.name+" niet lezen. Probeer een PDF.","bad");return}
+ if(!t){msg("cvMsg","Geen tekst gevonden in "+f.name+". Is het een scan? Upload dan een PDF met tekst.","bad");return}
+ let delen=0,mime="",note="";try{msg("cvMsg","Cv opslaan…","",true);delen=await storeCvFile(f);mime=delen?CVMIME[(f.name.split(".").pop()||"").toLowerCase()]:""}catch(e){note=e&&e.code==="too_big"?" Het bestand is groter dan 3 MB: als bijlage gaat een eenvoudige PDF van de tekst mee.":" Het originele bestand kon niet worden opgeslagen: als bijlage gaat een eenvoudige PDF van de tekst mee."}
+ if(await saveCv({tekst:t.slice(0,30000),md:"",bestand:f.name,mime,delen,wijzigingen:[]})){msg("cvMsg","Cv opgeslagen."+note,note?"bad":"ok");toast("Cv opgeslagen.","ok")}});
+$("cvDl").addEventListener("click",()=>busy($("cvDl"),async()=>{const a=await cvFile();if(!a){msg("cvMsg","Er is nog geen cv.","bad");return}await savePdf(b64blob(a.content,a.mimeType),a.filename)}));
 const saveBriefTyped=debounce(async()=>{const v=$("briefTxt").value;if(v===(S.brief.tekst||""))return;try{await S.db.doc(P("brief")).set({tekst:v.slice(0,20000),bestand:S.brief.bestand||"",bijgewerkt:today()});msg("briefMsg","Opgeslagen.","ok")}catch(e){msg("briefMsg","Opslaan lukte niet.","bad")}},900);
 $("briefTxt").addEventListener("input",saveBriefTyped);
 wireDrop($("dropBrief"),$("fBrief"),async([f])=>{msg("briefMsg","Tekst uit "+f.name+" halen…","",true);try{const t=await readFile(f);if(!t){msg("briefMsg","Geen tekst gevonden. Plak de tekst zelf.","bad");return}await S.db.doc(P("brief")).set({tekst:t.slice(0,20000),bestand:f.name,bijgewerkt:today()});msg("briefMsg","Brief opgeslagen.","ok");toast("Motivatiebrief opgeslagen.","ok")}catch(e){msg("briefMsg","Kon "+f.name+" niet lezen of opslaan.","bad")}});
@@ -761,12 +727,12 @@ $("testGmail").addEventListener("click",()=>busy($("testGmail"),async()=>{const 
 
 /* ============ vacatures ============ */
 const vacStatus=v=>v.status||"nieuw";
-function renderVac(){const f=S.vf,q=S.vq;const list=S.vac.filter(v=>{const s=vacStatus(v);const ok=f==="alle"?s!=="verborgen":f==="bezig"?["concept","gesolliciteerd"].includes(s)||!!(v.brief||v.cvMd):f===s;return ok&&(!q||[v.titel,v.werkgever,v.plaats].join(" ").toLowerCase().includes(q))}).sort((a,b)=>String(b.gevonden||"").localeCompare(String(a.gevonden||""))||(b.score||0)-(a.score||0));
+function renderVac(){const f=S.vf,q=S.vq;const list=S.vac.filter(v=>{const s=vacStatus(v);const ok=f==="alle"?s!=="verborgen":f==="bezig"?["concept","gesolliciteerd"].includes(s)||!!v.brief:f===s;return ok&&(!q||[v.titel,v.werkgever,v.plaats].join(" ").toLowerCase().includes(q))}).sort((a,b)=>String(b.gevonden||"").localeCompare(String(a.gevonden||""))||(b.score||0)-(a.score||0));
  $("vacList").innerHTML=list.map(v=>{const s=vacStatus(v),u=safeUrl(v.link);return'<article class="vc glass" data-id="'+esc(v.id)+'" tabindex="0" role="button" aria-label="'+esc((v.titel||"Vacature")+" bij "+(v.werkgever||""))+'">'+
   '<div class="row" style="gap:6px">'+(s==="nieuw"?'<span class="tag t">Nieuw</span>':"")+(s==="bewaard"?'<span class="tag v">Bewaard</span>':"")+(s==="concept"?'<span class="tag w">Concept gemaakt</span>':"")+(s==="gesolliciteerd"?'<span class="tag o">Gesolliciteerd</span>':"")+(v.score?'<span class="tag">Match '+esc(v.score)+'/10</span>':"")+(v.bron==="scan"?'<span class="tag">Bedrijfsscan</span>':"")+(v.gevonden?'<span class="hint">'+esc(fd(v.gevonden))+'</span>':"")+'</div>'+
   '<h3>'+esc(v.titel||"Vacature")+'</h3><div class="who">'+esc([v.werkgever,v.plaats].filter(Boolean).join(" · "))+'</div>'+(v.waarom?'<p class="why">'+esc(v.waarom)+'</p>':"")+
   '<div class="meta">'+esc([v.uren,v.salaris,v.sluit?"sluit "+(fd(v.sluit)||v.sluit):""].filter(Boolean).join(" · "))+'</div>'+
-  '<div class="row" style="gap:6px">'+(v.brief?'<span class="tag t">Brief klaar</span>':"")+(v.cvMd?'<span class="tag v">Cv aangepast</span>':"")+(u?'<a class="btn s x" href="'+esc(u)+'" target="_blank" rel="noopener" data-stop>Bekijk vacature</a>':"")+'</div></article>'}).join("");
+  '<div class="row" style="gap:6px">'+(v.brief?'<span class="tag t">Brief klaar</span>':"")+(u?'<a class="btn s x" href="'+esc(u)+'" target="_blank" rel="noopener" data-stop>Bekijk vacature</a>':"")+'</div></article>'}).join("");
  $("vacLeeg").hidden=list.length>0;$("vacLeeg").textContent=S.vac.length?"Niets in deze lijst.":"Nog geen vacatures. Zet de dagelijkse check aan bij Automatisch, scan een bedrijf, of voeg er zelf een toe.";
  $("vacInfo").textContent=S.meta.laatsteCheck?"Laatste dagelijkse check: "+fdt(S.meta.laatsteCheck):""}
 $("vacSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.vf=b.dataset.f;$("vacSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderVac()});
@@ -784,7 +750,7 @@ const vPath=()=>L("vacatures")+"/"+S.cur;
 async function vUpd(f){try{await S.db.doc(vPath()).update(f);return true}catch(e){toast("Opslaan lukte niet.","bad");return false}}
 function dvTab(t){$("dvTabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));document.querySelectorAll("#dVac .dlg>section").forEach(s=>s.hidden=s.dataset.t!==t)}
 $("dvTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)dvTab(b.dataset.t)});
-function openVac(id,doc){S.cur=id;S.curDoc=doc||null;dvTab("info");["dvBriefMsg","dvCvMsg","dvMailMsg","dvInfoMsg"].forEach(x=>msg(x,""));renderDetail(true);openD($("dVac"))}
+function openVac(id,doc){S.cur=id;S.curDoc=doc||null;dvTab("info");["dvBriefMsg","dvMailMsg","dvInfoMsg"].forEach(x=>msg(x,""));renderDetail(true);openD($("dVac"))}
 function renderDetail(force){const v=curV();if(!v||!$("dVac").open&&!force)return;const u=safeUrl(v.link);
  $("dvT").textContent=v.titel||"Vacature";
  $("dvSub").innerHTML='<span class="who" style="font-weight:600">'+esc([v.werkgever,v.plaats].filter(Boolean).join(" · "))+'</span>'+(v.score?'<span class="tag">Match '+esc(v.score)+'/10</span>':"")+(v.sluit?'<span class="tag w">Sluit '+esc(fd(v.sluit)||v.sluit)+'</span>':"")+(u?'<a class="btn s" href="'+esc(u)+'" target="_blank" rel="noopener">Bekijk vacature</a>':"");
@@ -793,9 +759,8 @@ function renderDetail(force){const v=curV();if(!v||!$("dVac").open&&!force)retur
  $("dvWhy").innerHTML=(v.waarom?'<p style="color:#d6dbf5"><b>Waarom dit past:</b> '+esc(v.waarom)+'</p>':"")+(v.samenvatting?'<p class="hint" style="font-size:14.5px;margin-top:6px">'+esc(v.samenvatting)+'</p>':"");
  setVal($("dvTekst"),v.tekst||"");["titel","werkgever","plaats","contact","link","sluit"].forEach(k=>setVal($("dvE-"+k),k==="sluit"&&!/^\d{4}-\d{2}-\d{2}$/.test(v.sluit||"")?"":v[k]||""));$("dvFetch").hidden=!u;$("dvKeep").textContent=vacStatus(v)==="bewaard"?"Bewaard":"Bewaren";$("dvKeep").disabled=vacStatus(v)==="bewaard";$("dvHide").textContent=vacStatus(v)==="verborgen"?"Terugzetten":"Verbergen";
  setVal($("dvBrief"),v.brief||"");$("dvBriefGen").textContent=v.brief?"Opnieuw schrijven":"Schrijf motivatiebrief";
- const cvm=v.cvMd||"";setVal($("dvCv"),cvm);$("dvCvPrev").innerHTML=cvHtml($("dvCv").value||cvText());$("dvCvChg").innerHTML=(v.cvWijzigingen||[]).map(x=>"<li>"+esc(x)+"</li>").join("");$("dvCvGen").textContent=cvm?"Opnieuw aanpassen":"Pas cv aan op deze vacature";
  setVal($("dvAan"),v.aan||v.contact&&isMail(v.contact)&&v.contact||"");setVal($("dvOnd"),v.onderwerp||("Sollicitatie "+(v.titel||"")).trim());setVal($("dvMail"),v.mail||"");
- $("dvCvWhich").textContent=cvm?"(aangepaste versie)":"(basis-cv)";$("dvAttB").disabled=!v.brief;if(!v.brief)$("dvAttB").checked=false;
+ $("dvAttB").disabled=!v.brief;if(!v.brief)$("dvAttB").checked=false;
  const vj=S.job.find(j=>j.type==="vacature_lezen"&&j.input&&j.input.vacatureId===v.id&&["wacht","bezig"].includes(j.status));if(vj)msg("dvInfoMsg","Volledige tekst wordt online opgehaald…","",true)}
 $("dvTekst").addEventListener("change",()=>vUpd({tekst:$("dvTekst").value.slice(0,12000)}));
 ["titel","werkgever","plaats","contact","link","sluit"].forEach(k=>$("dvE-"+k).addEventListener("change",()=>{let v=$("dvE-"+k).value.trim();if(k==="link"&&v&&!safeUrl(v)){toast("De link moet met https:// beginnen.","bad");return}if(k==="contact"&&v&&!isMail(v)){toast("Dat e-mailadres klopt niet.","bad");return}if(k==="link")v=safeUrl(v)||"";vUpd({[k]:v})}));
@@ -803,7 +768,7 @@ $("dvKeep").addEventListener("click",()=>vUpd({status:"bewaard"}));
 $("dvHide").addEventListener("click",async()=>{const v=curV();if(await vUpd({status:vacStatus(v)==="verborgen"?"nieuw":"verborgen"})&&vacStatus(v)!=="verborgen")closeD($("dVac"))});
 $("dvFetch").addEventListener("click",()=>busy($("dvFetch"),async()=>{const v=curV();await queueJob("vacature_lezen",{vacatureId:v.id,link:v.link,titel:v.titel,werkgever:v.werkgever},"dvInfoMsg")}));
 $("dvGoBrief").addEventListener("click",()=>{dvTab("brief");if(!curV().brief)$("dvBriefGen").click()});
-$("dvGoCv").addEventListener("click",()=>{dvTab("cv");if(!curV().cvMd)$("dvCvGen").click()});
+$("dvGoMail").addEventListener("click",()=>dvTab("mail"));
 const vacData=v=>JSON.stringify({titel:v.titel,werkgever:v.werkgever,plaats:v.plaats,uren:v.uren,link:v.link,samenvatting:v.samenvatting,waarom:v.waarom,tekst:($("dvTekst").value||v.tekst||"").slice(0,10000)});
 const taal=()=>S.prof.taal==="Volgt de vacature"?"de taal van de vacature":(S.prof.taal||"Nederlands");
 function needCv(el){if(!cvText()){msg(el,"Upload eerst je cv bij Cv & brief.","bad");return false}if(!S.sample){msg(el,sampErr({code:"not_granted"}),"bad");return false}return true}
@@ -818,16 +783,6 @@ $("dvBriefInsBtn").addEventListener("click",()=>busy($("dvBriefInsBtn"),async()=
 $("dvBriefIns").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("dvBriefInsBtn").click()}});
 $("dvBriefCopy").addEventListener("click",()=>copyText($("dvBrief").value,"dvBriefMsg"));
 $("dvBriefPdf").addEventListener("click",()=>busy($("dvBriefPdf"),async()=>{const v=curV(),b=$("dvBrief").value.trim();if(!b){msg("dvBriefMsg","Er is nog geen brief.","bad");return}try{await savePdf(await letterPdf(b,v.werkgever),"Motivatiebrief "+fname(v.werkgever||v.titel)+".pdf")}catch(e){msg("dvBriefMsg","PDF maken lukte niet.","bad")}}));
-$("dvCvGen").addEventListener("click",()=>busy($("dvCvGen"),async()=>{const v=curV();if(!needCv("dvCvMsg"))return;msg("dvCvMsg","Claude stemt je cv af op deze vacature…","",true);
- try{const r=await ask("Pas dit cv SUBTIEL aan op de vacature. Het origineel moet grotendeels intact blijven. Toegestaan: de profieltekst (2-4 zinnen) richten op deze functie; de volgorde van punten binnen een functie en van vaardigheden aanpassen zodat het relevantste bovenaan staat; bestaande punten iets concreter formuleren met termen uit de vacature, alleen als dat klopt met wat er staat; minder relevante punten iets inkorten. NIET toegestaan: functies, opleidingen, data, cijfers of vaardigheden toevoegen die niet in het cv staan; dingen weglaten die er toe doen. Verander hooguit ongeveer 15% van de tekst. "+DATA+"\n\n"+CVFORMAT+"\n\nGeef alleen JSON: {\"md\":\"het volledige aangepaste cv\",\"wijzigingen\":[\"3-6 korte zinnen: wat is er aangepast en waarom\"]}\n\nVACATURE:\n"+vacData(v)+"\n\nCV:\n"+cvText().slice(0,16000),"complex");
-  if(!r.md)throw{};const f={cvMd:String(r.md).slice(0,30000),cvWijzigingen:(r.wijzigingen||[]).map(String).slice(0,6)};if(vacStatus(v)==="nieuw")f.status="bewaard";if(await vUpd(f))msg("dvCvMsg","Klaar. Je basis-cv is niet veranderd.","ok")}catch(e){msg("dvCvMsg",sampErr(e),"bad")}}));
-$("dvCv").addEventListener("input",()=>{$("dvCvPrev").innerHTML=cvHtml($("dvCv").value||cvText());saveDvCv()});
-const saveDvCv=debounce(()=>{if(curV()&&$("dvCv").value!==(curV().cvMd||""))vUpd({cvMd:$("dvCv").value.slice(0,30000)})},900);
-$("dvCvInsBtn").addEventListener("click",()=>busy($("dvCvInsBtn"),async()=>{const ins=$("dvCvIns").value.trim(),md=$("dvCv").value.trim()||cvText();if(!ins){$("dvCvIns").focus();return}if(!needCv("dvCvMsg"))return;
- msg("dvCvMsg","Claude past aan…","",true);try{const r=await ask("Pas dit cv aan volgens de instructie. Verander alleen wat de instructie vraagt. Verzin niets. "+DATA+"\n\n"+CVFORMAT+"\n\nGeef alleen JSON: {\"md\":\"het volledige cv\",\"wijzigingen\":[\"korte zinnen\"]}\n\nINSTRUCTIE: "+ins+"\n\nCV:\n"+md);if(!r.md)throw{};const v=curV();if(await vUpd({cvMd:String(r.md).slice(0,30000),cvWijzigingen:[...(v.cvWijzigingen||[]),...(r.wijzigingen||[]).map(String)].slice(-8)})){$("dvCvIns").value="";msg("dvCvMsg","Aangepast.","ok")}}catch(e){msg("dvCvMsg",sampErr(e),"bad")}}));
-$("dvCvIns").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("dvCvInsBtn").click()}});
-$("dvCvReset").addEventListener("click",async()=>{if(await vUpd({cvMd:"",cvWijzigingen:[]}))msg("dvCvMsg","Deze vacature gebruikt weer je basis-cv.","ok")});
-$("dvCvPdf").addEventListener("click",()=>busy($("dvCvPdf"),async()=>{const md=$("dvCv").value.trim()||cvText();if(!md){msg("dvCvMsg","Er is nog geen cv.","bad");return}try{await savePdf(await cvPdf(md),"CV "+fname(S.prof.naam||parseCv(md).naam)+" - "+fname(curV().werkgever)+".pdf")}catch(e){msg("dvCvMsg","PDF maken lukte niet.","bad")}}));
 ["dvAan","dvOnd","dvMail"].forEach(id=>$(id).addEventListener("change",()=>vUpd({aan:$("dvAan").value.trim(),onderwerp:$("dvOnd").value.trim(),mail:$("dvMail").value})));
 $("dvMailGen").addEventListener("click",()=>busy($("dvMailGen"),async()=>{const v=curV();if(!S.sample){msg("dvMailMsg",sampErr({code:"not_granted"}),"bad");return}msg("dvMailMsg","Claude schrijft de mail…","",true);
  try{const r=await ask("Schrijf een korte begeleidende sollicitatiemail (max 110 woorden, platte tekst, taal: "+taal()+") die verwijst naar de bijgevoegde motivatiebrief en het cv, met aanhef en afsluiting met de naam van de kandidaat, plus een onderwerpregel. "+DATA+"\nGeef alleen JSON: {\"mail\":\"\",\"onderwerp\":\"\"}\n\nKANDIDAAT: "+JSON.stringify({naam:S.prof.naam,email:S.prof.email,telefoon:S.prof.telefoon})+"\nVACATURE:\n"+vacData(v)+"\nMOTIVATIEBRIEF:\n"+($("dvBrief").value||"").slice(0,4000));if(!r.mail)throw{};await vUpd({mail:String(r.mail),onderwerp:String(r.onderwerp||$("dvOnd").value)});msg("dvMailMsg","Mail geschreven.","ok")}catch(e){msg("dvMailMsg",sampErr(e),"bad")}}));
@@ -835,7 +790,7 @@ $("dvDraft").addEventListener("click",()=>busy($("dvDraft"),async()=>{const v=cu
  if(!body&&!brief){msg(m,"Schrijf eerst een motivatiebrief of mail.","bad");return}if(to&&!isMail(to)){msg(m,"Het e-mailadres klopt niet.","bad");return}
  msg(m,"PDF's maken en concept klaarzetten in Gmail…","",true);
  try{const att=[];if($("dvAttB").checked&&brief)att.push({filename:"Motivatiebrief "+fname(S.prof.naam)+".pdf",mimeType:"application/pdf",content:await b64(await letterPdf(brief,v.werkgever))});
-  if($("dvAttC").checked&&cvText())att.push({filename:"CV "+fname(S.prof.naam)+".pdf",mimeType:"application/pdf",content:await b64(await cvPdf($("dvCv").value.trim()||cvText()))});
+  if($("dvAttC").checked&&cvText()){const c=await cvFile();if(c)att.push(c)}
   const input={subject:$("dvOnd").value.trim()||"Sollicitatie "+(v.titel||""),body:body||brief};if(to)input.to=[to];if(att.length)input.attachments=att;
   const r=await call(GM,"create_draft",input),d=(r&&(r.draft||r))||{};
   await upsertSol({werkgever:v.werkgever||"",functie:v.titel||"",status:"CONCEPT",contact:to,link:v.link||"",toelichting:"Concept staat in Gmail"+(att.length?" met "+att.length+" bijlage"+(att.length>1?"n":""):"")+(to?"":"; vul de ontvanger nog in")+". Controleer en verstuur.",draftId:String(d.id||""),threadId:String(d.threadId||(d.message&&d.message.threadId)||""),vacatureId:v.id,bron:"vacature"});
@@ -885,7 +840,7 @@ function renderOpenReady(){const ready=S.job.filter(j=>j.type==="open_sollicitat
  $("openReady").innerHTML=left.length?'<div class="glass card" style="border-color:rgba(25,211,192,.45)"><h3 style="font-size:19px">Open sollicitaties klaar om in Gmail te zetten</h3>'+left.map(j=>'<div class="row" style="justify-content:space-between"><span><b>'+esc(j.input.naam)+'</b> <span class="hint">'+esc(j.resultaat.email||"geen e-mailadres gevonden")+'</span></span><button class="btn p s" data-j="'+esc(j.id)+'">Zet in concepten (met cv)</button></div>').join("")+'</div>':""}
 $("openReady").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b)return;const j=S.job.find(x=>x.id===b.dataset.j);if(j){S.done.add(j.id);busy(b,()=>makeOpenDraft(j))}});
 async function makeOpenDraft(j){const r=j.resultaat||{},bd=S.bed.find(b=>b.id===j.input.bedrijfId)||{naam:j.input.naam,id:j.input.bedrijfId},to=isMail(r.email)?String(r.email).trim():"";
- try{const att=cvText()?[{filename:"CV "+fname(S.prof.naam)+".pdf",mimeType:"application/pdf",content:await b64(await cvPdf(cvText()))}]:[];
+ try{const c=cvText()?await cvFile():null,att=c?[c]:[];
   const input={subject:String(r.onderwerp||"Open sollicitatie"),body:String(r.tekst)};if(to)input.to=[to];if(att.length)input.attachments=att;
   const d0=await call(GM,"create_draft",input),d=(d0&&(d0.draft||d0))||{};
   await S.db.doc(L("opdrachten")+"/"+j.id).update({conceptGemaakt:true,draftId:String(d.id||"")});
@@ -943,7 +898,7 @@ VacaTurbo is een Claude-artifact in het account van deze gebruiker (titel meesta
 function storeText(){const b=S.base;return`OPSLAG
 Alle gegevens van deze gebruiker staan onder ${b}:
 - ${b}/profiel: naam, email, telefoon, woonplaats, niveau, opleiding, richtingen, bedrijven (voorkeursorganisaties), sectoren, regio, uren, salaris, taal, uitsluiten, extra, dagVacatures, dagMail, autoConcept.
-- ${b}/cv: md (het cv, opgemaakt) en tekst (origineel). ${b}/brief: tekst (algemene motivatiebrief). ${b}/voorbeelden: items[] (naam, link, tekst) en zoekprofiel.
+- ${b}/cv: tekst (de tekst van het cv). ${b}/brief: tekst (algemene motivatiebrief). ${b}/voorbeelden: items[] (naam, link, tekst) en zoekprofiel.
 - Collectie ${b}/lists/vacatures. Velden: titel, werkgever, plaats, uren, salaris, sluit (YYYY-MM-DD), contact (e-mailadres voor sollicitaties of leeg), link, waarom (1-2 zinnen), samenvatting, tekst (kerntaken en eisen in eigen woorden, max 2500 tekens), gevonden (YYYY-MM-DD), status (nieuw|bewaard|verborgen|concept|gesolliciteerd), score (1-10), bron (dagelijks|scan), bedrijfId.
 - Collectie ${b}/lists/bedrijven. Velden: naam, type, sector, plaats, afstandKm, website, grootte, uitleg, vacaturePagina, email, emailBron, laatsteScan, scanNotitie, bron (claude|online), gevonden.
 - Collectie ${b}/lists/sollicitaties. Velden: werkgever, functie, status (TODO|CONCEPT|VERSTUURD|GESPREK|AANBOD|AFGEWEZEN|GEEN), verstuurd, contact, link, toelichting, bijgewerkt, threadId, draftId, bron, vacatureId, bedrijfId.

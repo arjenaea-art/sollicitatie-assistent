@@ -1,6 +1,6 @@
 # VacaTurbo voor Claude
 
-VacaTurbo is je eigen sollicitatiehulp in Claude. Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, past je cv per vacature aan, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.
+VacaTurbo is je eigen sollicitatiehulp in Claude. Claude zoekt elke ochtend vacatures die bij je passen, schrijft motivatiebrieven, zoekt bedrijven voor een open sollicitatie en houdt de status van je sollicitaties bij uit je mail. Alles komt klaar te staan in je Gmail-concepten; versturen doe je zelf.
 
 **Installatiepagina met stappenplan:** https://arjenaea-art.github.io/sollicitatie-assistent/ (of volg de stappen hieronder)
 
@@ -33,7 +33,7 @@ Installeer VacaTurbo als mijn eigen Claude-app. Doe het meteen, zonder vragen vo
 3. Geef het artifact met declare_capabilities precies deze mogelijkheden. Ik wil ze alle vijf:
    {"db":{},"user":{},"sample":{},"downloads":{},"mcp":{"servers":[{"server":"Gmail","tools":["search_threads","get_thread","create_draft"]},{"server":"Claude Code Remote","tools":["list_environments","list_triggers","create_trigger","update_trigger","delete_trigger","fire_trigger"]}]}}
    - db en user: mijn eigen privé-opslag in de app
-   - sample: Claude schrijft brieven en past mijn cv aan
+   - sample: Claude schrijft brieven
    - downloads: cv en brief als PDF downloaden
    - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
    - Claude Code Remote: mijn automatische taak aanmaken, terugvinden en starten
@@ -45,7 +45,6 @@ Installeer VacaTurbo als mijn eigen Claude-app. Doe het meteen, zonder vragen vo
 
 - **Dagelijks vacatures** op basis van je profiel en voorbeeldvacatures, met een melding op je telefoon
 - **Motivatiebrief schrijven** per vacature, op basis van je eigen algemene brief
-- **Cv aanpassen** per vacature, subtiel en zonder dingen te verzinnen; je basis-cv pas je zelf aan of laat je Claude aanpassen
 - **Bedrijven zoeken** met filters (afstand, type werkgever, grootte, sector), met uitleg per bedrijf
 - **Vacatures scannen** bij een bedrijf
 - **Open sollicitatie**: Claude zoekt het e-mailadres en zet de mail met je cv als bijlage in je Gmail-concepten
