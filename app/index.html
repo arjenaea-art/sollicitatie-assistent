@@ -552,7 +552,7 @@ dialog::backdrop{background:rgba(6,9,24,.7);backdrop-filter:blur(3px)}
 <script>
 {
 /* ============ config ============ */
-const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.1.0";
+const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.1.1";
 const REPO="https://github.com/arjenaea-art/sollicitatie-assistent",PAGES="https://arjenaea-art.github.io/sollicitatie-assistent/";
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",MAMMOTH="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const GM="Gmail",CR="Claude Code Remote";
@@ -1005,9 +1005,12 @@ function taskErr(e){const c=e&&e.code,m=String(e&&e.message||"");
  if(c==="held_export"||c==="not_granted"||c==="capability_disabled")return"Dit werkt alleen in je eigen kopie van VacaTurbo (zie stap 1 op Start).";
  if(c==="server_not_connected"||c==="blocked_by_policy")return"De app mag in jouw account geen geplande taken maken. Maak de taak zelf aan met de stappen hieronder.";
  return"De app kon de taak niet aanmaken. Maak hem zelf aan met de stappen hieronder.";}
+const UUID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
+const promptOf=t=>String((t&&t.derived_state&&t.derived_state.prompt)||(t&&t.prompt)||"");
+function ownsPrompt(pr){const iid=S.meta.installId;if(iid&&pr.includes(iid))return true;if(/installId "vt-[0-9a-f]+"/.test(pr))return false;const sl=pr.match(UUID)||[];if(hasSlug()&&sl.includes(SLUG))return true;if(sl.length)return false;return pr.includes(S.base+"/")}
 async function listTriggers(){const p=await call(CR,"list_triggers",await shaped("list_triggers",{limit:100}));return(p&&(p.data||p.triggers))||(Array.isArray(p)?p:[])}
-async function recoverIds(){if(!S.mcp)return false;try{await ensureInstallId();const iid=S.meta.installId,list=await listTriggers();let daily=null,poke=null;
-  for(const t of list){if(!t||!t.id||t.ended_reason)continue;const pr=String((t.derived_state&&t.derived_state.prompt)||t.prompt||"");if(!((iid&&pr.includes(iid))||pr.includes(S.base+"/")))continue;
+async function recoverIds(given){if(!S.mcp)return false;try{await ensureInstallId();const iid=S.meta.installId,list=given||await listTriggers();let daily=null,poke=null;
+  for(const t of list){if(!t||!t.id||t.ended_reason)continue;const pr=promptOf(t);if(!ownsPrompt(pr))continue;
    if(t.cron_expression){if(!daily||(iid&&pr.includes(iid)))daily=t}else if(!poke)poke=t}
   const main=daily||poke;if(!main)return false;const f={triggerId:main.id,taskCron:main.cron_expression||""};if(daily&&poke)f.workerId=poke.id;
   if(f.triggerId!==S.meta.triggerId||f.workerId!==S.meta.workerId||f.taskCron!==S.meta.taskCron)await saveMeta(f);return true}catch(e){S.lastErr=e;return false}}
@@ -1055,7 +1058,11 @@ $("wizFind").addEventListener("click",()=>busy($("wizFind"),async()=>{msg("wizMs
 $("wizId").addEventListener("change",async()=>{const v=($("wizId").value.match(/trig_[A-Za-z0-9]+/)||[])[0];if(!v){msg("wizMsg","Een taak-id begint met trig_.","bad");return}await saveMeta({triggerId:v,taskCron:"onbekend"});$("wizId").value="";foundTask()});
 
 /* bestaande taak bijwerken naar deze versie (alleen de opdracht, niet het tijdstip) */
-async function migrate(){if(S.migrating||!S.mcp||!S.metaOk||!S.owner)return;S.migrating=true;try{await ensureInstallId();if(!S.meta.triggerId&&(S.meta.workerId||S.meta.dailyVersion||S.meta.workerVersion))await recoverIds();const m=S.meta;if(!m.triggerId||m.taskVersion===APP_VERSION)return;
+async function migrate(){if(S.migrating||!S.mcp||!S.metaOk||!S.owner)return;S.migrating=true;try{await ensureInstallId();
+ if(S.meta.triggerId||S.meta.workerId||S.meta.dailyVersion||S.meta.workerVersion){let list=null;try{list=await listTriggers()}catch(e){}
+  if(list){const f={};for(const k of["triggerId","workerId"]){const id=S.meta[k];if(!id)continue;const t=list.find(x=>x&&x.id===id);if(!t||t.ended_reason||!ownsPrompt(promptOf(t)))f[k]=""}
+   if(Object.keys(f).length)await saveMeta({...f,taskCron:f.triggerId===""?"":S.meta.taskCron||""});if(!S.meta.triggerId)await recoverIds(list)}}
+ const m=S.meta;if(!m.triggerId||m.taskVersion===APP_VERSION)return;
  const k=await idKey("update_trigger");for(const id of[m.triggerId,m.workerId].filter(Boolean))await call(CR,"update_trigger",await shaped("update_trigger",{[k]:id,prompt:taskPrompt()}));await saveMeta({taskVersion:APP_VERSION})}catch(e){}}
 
 /* ============ render & boot ============ */
