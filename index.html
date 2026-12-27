@@ -86,8 +86,10 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <h2>Installeren</h2>
   <p class="lead">Je krijgt je eigen exemplaar van de app in je eigen Claude-account. Daardoor werkt alles met jouw Gmail en jouw Claude, en ziet niemand anders je gegevens.</p>
   <div class="steps">
-    <div class="step glass"><div class="num">1</div><div><h3>Laat Claude de app installeren</h3>
-      <p>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">een nieuwe chat op claude.ai</a>, plak deze opdracht en verstuur hem. Claude haalt de app hier op, zet hem als jouw eigen artifact klaar en geeft je de link. Bewaar die link (of pin de app).</p>
+    <div class="step glass"><div class="num">1</div><div><h3>Maak je eigen kopie (één klik)</h3>
+      <ol><li>Open <a href="https://claude.ai/artifact/BXyytGPMtRTCK2H7bCudw9" target="_blank" rel="noopener"><b>VacaTurbo</b></a> (log in bij Claude als dat gevraagd wordt).</li><li>Klik bovenaan op <b>Duplicate</b> (of op ··· › <b>Make your own</b>).</li><li>Open je kopie. Zie je geen gele melding bovenaan, dan staat VacaTurbo in je eigen account. Pin hem zodat je hem makkelijk terugvindt.</li></ol>
+      <details style="margin-top:12px;padding:0"><summary style="color:var(--mut)">Lukt dupliceren niet? Laat Claude hem installeren</summary>
+      <p>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">een nieuwe chat op claude.ai</a>, plak deze opdracht en verstuur hem.</p>
       <pre id="installPrompt">Installeer VacaTurbo als mijn eigen Claude-app.
 
 1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o vacaturbo.html
@@ -99,10 +101,9 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
    - sample: Claude schrijft brieven en past mijn cv aan
    - downloads: cv en brief als PDF downloaden
    - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
-   - Claude Code Remote: de geplande taken aanmaken (dagelijkse check en online klussen)
-4. Vervang in de pagina de tekst __SLUG__ door de slug van het nieuwe artifact en __URL__ door de link ervan (https://claude.ai/artifact/…), en publiceer die wijziging.
-5. Geef me de link naar mijn app.</pre>
-      <div class="copy"><button class="btn v" type="button" id="cpInstall">Opdracht kopiëren</button><span class="ok" id="cpOk" aria-live="polite"></span></div>
+   - Claude Code Remote: mijn automatische taak aanmaken, terugvinden en starten
+4. Geef me de link naar mijn app. Verder hoef je niets aan te passen.</pre>
+      <div class="copy"><button class="btn v" type="button" id="cpInstall">Opdracht kopiëren</button><span class="ok" id="cpOk" aria-live="polite"></span></div></details>
     </div></div>
     <div class="step glass"><div class="num">2</div><div><h3>Koppel Gmail in Claude</h3>
       <ol><li>Ga in Claude naar <b>Plugins</b> (<a href="https://claude.ai/plugins" target="_blank" rel="noopener">claude.ai/plugins</a>).</li><li>Zoek <b>Gmail</b>, klik <b>Verbinden</b> en log in met je Google-account.</li><li>Open je app en klik bij stap 2 op <b>Test Gmail</b>. Kies <b>Toestaan</b> als Claude om toestemming vraagt.</li></ol>
@@ -113,8 +114,8 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
     <div class="step glass"><div class="num">4</div><div><h3>Upload je cv en motivatiebrief</h3>
       <p>Bij <b>Cv &amp; brief</b>. Claude zet je cv in een nette opmaak. Klopt er iets niet, pas het dan zelf aan in het tekstvak of typ wat er anders moet.</p>
     </div></div>
-    <div class="step glass"><div class="num">5</div><div><h3>Zet de automatische taken aan</h3>
-      <p>Bij <b>Automatisch</b>: kies je tijdstip (standaard 08:00) en klik op <b>Dagelijkse check aanzetten</b>. Dit maakt twee geplande taken in je Claude-account. Vraagt een taak later om goedkeuring, open dan <a href="https://claude.ai/scheduled-task" target="_blank" rel="noopener">claude.ai/scheduled-task</a>, open de taak en kies bij Permissions <b>Automatically approve</b>.</p>
+    <div class="step glass"><div class="num">5</div><div><h3>Zet de automatische taak aan</h3>
+      <p>Bij <b>Automatisch</b>: kies je tijdstip (standaard 08:00) en klik op <b>Automatische taak aanzetten</b>. Dat maakt één geplande taak in je Claude-account: elke dag nieuwe vacatures en je mail, en tussendoor de online klussen die je in de app geeft. Mag de app de taak niet zelf aanmaken, dan toont hij meteen drie korte stappen om hem zelf te maken op <a href="https://claude.ai/scheduled-task" target="_blank" rel="noopener">claude.ai/scheduled-task</a> (naam en opdracht kopieer je met één klik). Daarna vindt de app de taak vanzelf.</p>
     </div></div>
   </div>
 </section>
@@ -140,9 +141,9 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <h2>Vragen</h2>
   <details class="glass"><summary>Wordt er ooit iets verstuurd zonder mij?</summary><p>Nee. De app maakt alleen concepten in je Gmail. Je controleert en verstuurt ze zelf.</p></details>
   <details class="glass"><summary>Wie ziet mijn gegevens?</summary><p>Alleen jij. Je installeert je eigen exemplaar in je eigen Claude-account; je profiel, cv, brief en sollicitaties staan in de privé-opslag van dat exemplaar.</p></details>
-  <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: koppelingen zoals Gmail en geplande taken werken alleen in je eigen exemplaar. Daarom installeer je hem zelf via stap 1.</p></details>
-  <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn VacaTurbo bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang __SLUG__ en __URL__ door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.</code> Je gegevens blijven bewaard.</p></details>
-  <details class="glass"><summary>Waarom duurt online zoeken een paar minuten?</summary><p>Bedrijven online zoeken, vacatures scannen en e-mailadressen vinden doet een aparte Claude-taak op de achtergrond die echt op internet zoekt. Het resultaat verschijnt vanzelf in de app.</p></details>
+  <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: Gmail, Claude en de automatische taak werken alleen in je eigen kopie. Daarom klik je in stap 1 op Duplicate.</p></details>
+  <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn VacaTurbo bij naar de nieuwste versie: haal https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html op met de shell, lees hem door en publiceer hem als nieuwe versie van mijn bestaande VacaTurbo-app. Laat de capabilities staan.</code> Je gegevens en je automatische taak blijven gewoon werken; de app werkt de taak zelf bij.</p></details>
+  <details class="glass"><summary>Waarom duurt online zoeken een paar minuten?</summary><p>Bedrijven online zoeken, vacatures scannen en e-mailadressen vinden doet je automatische taak op de achtergrond, die echt op internet zoekt. Het resultaat verschijnt vanzelf in de app.</p></details>
 </section>
 </main>
 <footer class="wrap">Gemaakt met Claude. De app draait volledig in je eigen Claude-account; deze pagina bewaart niets.</footer>

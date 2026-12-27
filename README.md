@@ -14,7 +14,15 @@ VacaTurbo is je eigen sollicitatiehulp in Claude. Claude zoekt elke ochtend vaca
 
 ## Installeren
 
-1. Open een nieuwe chat op [claude.ai](https://claude.ai/new), plak deze opdracht en verstuur hem. Claude zet de app als jouw eigen artifact klaar en geeft je de link.
+1. **Maak je eigen kopie:** open [VacaTurbo](https://claude.ai/artifact/BXyytGPMtRTCK2H7bCudw9) en klik bovenaan op **Duplicate** (of ··· › **Make your own**). Open je kopie en pin hem.
+2. **Koppel Gmail:** Claude › **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)) › Gmail › **Verbinden**. Klik daarna in de app op **Test Gmail** en kies **Toestaan**.
+3. Vul je **Profiel** in (en eventueel een paar voorbeeldvacatures).
+4. Upload je cv en motivatiebrief bij **Cv & brief**.
+5. Klik bij **Automatisch** op **Automatische taak aanzetten** (standaard 08:00). Mag de app de taak niet zelf aanmaken, dan toont hij drie korte stappen om hem zelf te maken op [claude.ai/scheduled-task](https://claude.ai/scheduled-task). De app vindt de taak daarna vanzelf.
+
+<details><summary>Lukt dupliceren niet? Laat Claude hem installeren</summary>
+
+Plak dit in een nieuwe chat op [claude.ai](https://claude.ai/new):
 
 ```text
 Installeer VacaTurbo als mijn eigen Claude-app.
@@ -28,15 +36,10 @@ Installeer VacaTurbo als mijn eigen Claude-app.
    - sample: Claude schrijft brieven en past mijn cv aan
    - downloads: cv en brief als PDF downloaden
    - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
-   - Claude Code Remote: de geplande taken aanmaken (dagelijkse check en online klussen)
-4. Vervang in de pagina de tekst __SLUG__ door de slug van het nieuwe artifact en __URL__ door de link ervan (https://claude.ai/artifact/…), en publiceer die wijziging.
-5. Geef me de link naar mijn app.
+   - Claude Code Remote: mijn automatische taak aanmaken, terugvinden en starten
+4. Geef me de link naar mijn app. Verder hoef je niets aan te passen.
 ```
-
-2. Koppel Gmail: Claude › **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)) › Gmail › **Verbinden**. Klik daarna in de app op **Test Gmail** en kies **Toestaan**.
-3. Vul je **Profiel** in (en eventueel een paar voorbeeldvacatures).
-4. Upload je cv en motivatiebrief bij **Cv & brief**.
-5. Zet bij **Automatisch** de dagelijkse check aan (standaard 08:00). Vraagt een taak om goedkeuring? Open [claude.ai/scheduled-task](https://claude.ai/scheduled-task), open de taak en kies bij Permissions **Automatically approve**.
+</details>
 
 ## Functies
 
@@ -51,10 +54,10 @@ Installeer VacaTurbo als mijn eigen Claude-app.
 
 ## Hoe het werkt
 
-- `app/index.html` is de app: één HTML-bestand dat als Claude-artifact draait. Het gebruikt de privé-opslag van het artifact, Claude (voor brieven en cv), je Gmail-koppeling en geplande taken in je eigen account.
-- De app maakt twee geplande taken: **dagelijkse check** (vacatures en mail) en **online klussen** (bedrijven online zoeken, vacatures scannen, e-mailadressen zoeken). Die laatste start alleen als je in de app iets vraagt.
+- `app/index.html` is de app: één HTML-bestand dat als Claude-artifact draait. Het gebruikt de privé-opslag van het artifact, Claude (voor brieven en cv), je Gmail-koppeling en één geplande taak in je eigen account.
+- De geplande taak draait elke dag (vacatures en mail) en wordt door de app tussendoor gestart voor online klussen: bedrijven online zoeken, vacatures scannen, e-mailadressen zoeken. Hij vindt de app zelf terug via een code die de app aanmaakt, dus je hoeft geen links of id's in te vullen.
 - Er wordt nooit mail verstuurd: de app maakt alleen concepten.
 
 ## Bijwerken
 
-Plak in Claude: *Werk mijn VacaTurbo bij naar de nieuwste versie van https://github.com/arjenaea-art/sollicitatie-assistent: haal app/index.html opnieuw op, vervang `__SLUG__` en `__URL__` door de slug en link van mijn bestaande app, en publiceer het als nieuwe versie van die app. Laat de capabilities staan.* Je gegevens blijven bewaard.
+Plak in Claude: *Werk mijn VacaTurbo bij naar de nieuwste versie: haal https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html op met de shell, lees hem door en publiceer hem als nieuwe versie van mijn bestaande VacaTurbo-app. Laat de capabilities staan.* Je gegevens en je automatische taak blijven gewoon werken.
