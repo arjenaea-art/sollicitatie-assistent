@@ -14,18 +14,18 @@ VacaTurbo is je eigen sollicitatiehulp in Claude. Claude zoekt elke ochtend vaca
 
 ## Installeren
 
-1. **Maak je eigen kopie:** open [VacaTurbo](https://claude.ai/artifact/BXyytGPMtRTCK2H7bCudw9) en klik bovenaan op **Duplicate** (of ··· › **Make your own**). Open je kopie en pin hem.
+1. **Installeer:** open de [installatiepagina](https://arjenaea-art.github.io/sollicitatie-assistent/#installeren) en klik op **Installeer in mijn Claude**. Claude opent met de opdracht al ingevuld; verstuur hem. Claude zet de app in je eigen account en geeft je de link. Pin hem.
 2. **Koppel Gmail:** Claude › **Plugins** ([claude.ai/plugins](https://claude.ai/plugins)) › Gmail › **Verbinden**. Klik daarna in de app op **Test Gmail** en kies **Toestaan**.
 3. Vul je **Profiel** in (en eventueel een paar voorbeeldvacatures).
 4. Upload je cv en motivatiebrief bij **Cv & brief**.
 5. Klik bij **Automatisch** op **Automatische taak aanzetten** (standaard 08:00). Mag de app de taak niet zelf aanmaken, dan toont hij drie korte stappen om hem zelf te maken op [claude.ai/scheduled-task](https://claude.ai/scheduled-task). De app vindt de taak daarna vanzelf.
 
-<details><summary>Lukt dupliceren niet? Laat Claude hem installeren</summary>
+<details><summary>Liever zelf plakken? Dit is de installatie-opdracht</summary>
 
 Plak dit in een nieuwe chat op [claude.ai](https://claude.ai/new):
 
 ```text
-Installeer VacaTurbo als mijn eigen Claude-app.
+Installeer VacaTurbo als mijn eigen Claude-app. Doe het meteen, zonder vragen vooraf.
 
 1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o vacaturbo.html
    Lees het hele bestand door voordat je het publiceert.

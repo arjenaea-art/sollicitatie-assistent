@@ -86,11 +86,11 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <h2>Installeren</h2>
   <p class="lead">Je krijgt je eigen exemplaar van de app in je eigen Claude-account. Daardoor werkt alles met jouw Gmail en jouw Claude, en ziet niemand anders je gegevens.</p>
   <div class="steps">
-    <div class="step glass"><div class="num">1</div><div><h3>Maak je eigen kopie (één klik)</h3>
-      <ol><li>Open <a href="https://claude.ai/artifact/BXyytGPMtRTCK2H7bCudw9" target="_blank" rel="noopener"><b>VacaTurbo</b></a> (log in bij Claude als dat gevraagd wordt).</li><li>Klik bovenaan op <b>Duplicate</b> (of op ··· › <b>Make your own</b>).</li><li>Open je kopie. Zie je geen gele melding bovenaan, dan staat VacaTurbo in je eigen account. Pin hem zodat je hem makkelijk terugvindt.</li></ol>
-      <details style="margin-top:12px;padding:0"><summary style="color:var(--mut)">Lukt dupliceren niet? Laat Claude hem installeren</summary>
-      <p>Open <a href="https://claude.ai/new" target="_blank" rel="noopener">een nieuwe chat op claude.ai</a>, plak deze opdracht en verstuur hem.</p>
-      <pre id="installPrompt">Installeer VacaTurbo als mijn eigen Claude-app.
+    <div class="step glass"><div class="num">1</div><div><h3>Installeer VacaTurbo (één klik)</h3>
+      <p><a class="btn v" id="installBtn" href="https://claude.ai/new" target="_blank" rel="noopener">Installeer in mijn Claude</a> <span class="ok" id="cpOk" aria-live="polite"></span></p>
+      <ol><li>Claude opent met de installatie-opdracht al ingevuld (log in als dat gevraagd wordt). Staat het vak leeg? Plak dan met <b>Ctrl/Cmd+V</b>: de opdracht is ook gekopieerd.</li><li>Verstuur het bericht. Claude zet de app in je eigen account en geeft je de link.</li><li>Kies <b>Toestaan</b> als Claude om toestemming vraagt. Open daarna je app en pin hem.</li></ol>
+      <details style="margin-top:12px;padding:0"><summary style="color:var(--mut)">Bekijk de opdracht</summary>
+      <pre id="installPrompt">Installeer VacaTurbo als mijn eigen Claude-app. Doe het meteen, zonder vragen vooraf.
 
 1. Haal het app-bestand op met de shell: curl -fsSL https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html -o vacaturbo.html
    Lees het hele bestand door voordat je het publiceert.
@@ -103,7 +103,7 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
    - Gmail: sollicitatiemail lezen en concepten maken (nooit versturen)
    - Claude Code Remote: mijn automatische taak aanmaken, terugvinden en starten
 4. Geef me de link naar mijn app. Verder hoef je niets aan te passen.</pre>
-      <div class="copy"><button class="btn v" type="button" id="cpInstall">Opdracht kopiëren</button><span class="ok" id="cpOk" aria-live="polite"></span></div></details>
+      <div class="copy"><button class="btn" type="button" id="cpInstall">Alleen kopiëren</button></div></details>
     </div></div>
     <div class="step glass"><div class="num">2</div><div><h3>Koppel Gmail in Claude</h3>
       <ol><li>Ga in Claude naar <b>Plugins</b> (<a href="https://claude.ai/plugins" target="_blank" rel="noopener">claude.ai/plugins</a>).</li><li>Zoek <b>Gmail</b>, klik <b>Verbinden</b> en log in met je Google-account.</li><li>Open je app en klik bij stap 2 op <b>Test Gmail</b>. Kies <b>Toestaan</b> als Claude om toestemming vraagt.</li></ol>
@@ -141,14 +141,18 @@ code{background:rgba(10,14,34,.6);padding:1px 6px;border-radius:6px;font-size:.9
   <h2>Vragen</h2>
   <details class="glass"><summary>Wordt er ooit iets verstuurd zonder mij?</summary><p>Nee. De app maakt alleen concepten in je Gmail. Je controleert en verstuurt ze zelf.</p></details>
   <details class="glass"><summary>Wie ziet mijn gegevens?</summary><p>Alleen jij. Je installeert je eigen exemplaar in je eigen Claude-account; je profiel, cv, brief en sollicitaties staan in de privé-opslag van dat exemplaar.</p></details>
-  <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: Gmail, Claude en de automatische taak werken alleen in je eigen kopie. Daarom klik je in stap 1 op Duplicate.</p></details>
+  <details class="glass"><summary>Kan ik niet gewoon de app van iemand anders gebruiken?</summary><p>Nee: Gmail, Claude en de automatische taak werken alleen in je eigen kopie. Daarom installeer je in stap 1 je eigen exemplaar.</p></details>
   <details class="glass"><summary>Hoe krijg ik een nieuwe versie?</summary><p>Plak in Claude: <code>Werk mijn VacaTurbo bij naar de nieuwste versie: haal https://raw.githubusercontent.com/arjenaea-art/sollicitatie-assistent/main/app/index.html op met de shell, lees hem door en publiceer hem als nieuwe versie van mijn bestaande VacaTurbo-app. Laat de capabilities staan.</code> Je gegevens en je automatische taak blijven gewoon werken; de app werkt de taak zelf bij.</p></details>
   <details class="glass"><summary>Waarom duurt online zoeken een paar minuten?</summary><p>Bedrijven online zoeken, vacatures scannen en e-mailadressen vinden doet je automatische taak op de achtergrond, die echt op internet zoekt. Het resultaat verschijnt vanzelf in de app.</p></details>
 </section>
 </main>
 <footer class="wrap">Gemaakt met Claude. De app draait volledig in je eigen Claude-account; deze pagina bewaart niets.</footer>
 <script>
-{const b=document.getElementById("cpInstall"),ok=document.getElementById("cpOk");b.addEventListener("click",async()=>{const t=document.getElementById("installPrompt").textContent;try{await navigator.clipboard.writeText(t);ok.textContent="Gekopieerd. Plak hem nu in een nieuwe chat op claude.ai."}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("installPrompt"));getSelection().removeAllRanges();getSelection().addRange(r);ok.textContent="Geselecteerd: kopieer met Ctrl/Cmd+C."}})}
+{const pr=document.getElementById("installPrompt").textContent,ok=document.getElementById("cpOk"),ib=document.getElementById("installBtn");
+ib.href="https://claude.ai/new?q="+encodeURIComponent(pr);
+async function cp(m){try{await navigator.clipboard.writeText(pr);ok.textContent=m}catch(e){ok.textContent=""}}
+ib.addEventListener("click",()=>{cp("Opdracht ook gekopieerd.")});
+document.getElementById("cpInstall").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pr);ok.textContent="Gekopieerd. Plak hem in een nieuwe chat op claude.ai."}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("installPrompt"));getSelection().removeAllRanges();getSelection().addRange(r);ok.textContent="Geselecteerd: kopieer met Ctrl/Cmd+C."}})}
 </script>
 </body>
 </html>

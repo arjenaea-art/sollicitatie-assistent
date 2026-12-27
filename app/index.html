@@ -101,7 +101,7 @@ main .wrap{padding-block:26px 90px}
 </style>
 <main><div class="wrap">
 <div class="glass boot" id="boot"><span class="spin"></span><span id="bootTxt">De assistent wordt geladen…</span></div>
-<div class="warn glass" id="notOwner" hidden style="margin-bottom:18px"><b>Dit is de gedeelde VacaTurbo van iemand anders.</b> Maak je eigen kopie: klik bovenaan op <b>Duplicate</b> (of op ··· › <b>Make your own</b>) en open je kopie. Daar werken je eigen Gmail, Claude en de automatische taak; hier kun je alleen rondkijken.</div>
+<div class="warn glass" id="notOwner" hidden style="margin-bottom:18px"><b>Dit is de gedeelde VacaTurbo van iemand anders.</b> Installeer je eigen exemplaar via <a href="https://arjenaea-art.github.io/sollicitatie-assistent/#installeren" target="_blank" rel="noopener">de installatiepagina</a> (één klik). Daar werken je eigen Gmail, Claude en de automatische taak; hier kun je alleen rondkijken.</div>
 
 <!-- ============ START ============ -->
 <style>
@@ -168,8 +168,8 @@ main .wrap{padding-block:26px 90px}
   <h2 class="sec-h">Stappenplan</h2>
   <div class="steps" id="steps">
     <div class="step glass" data-k="account"><div class="circ">1</div><div><h3>Je eigen exemplaar in je eigen Claude-account</h3>
-      <p>VacaTurbo werkt alleen in je eigen kopie: dan gebruikt hij jouw Gmail, schrijft Claude namens jou en draait de automatische taak in jouw account. Voor de automatische taak heb je een betaald Claude-abonnement nodig (Pro of hoger).</p>
-      <ol><li>Open de gedeelde VacaTurbo-link die je hebt gekregen.</li><li>Klik bovenaan op <b>Duplicate</b> (of op ··· › <b>Make your own</b>).</li><li>Open je kopie: zie je dit scherm zonder gele melding bovenaan, dan is deze stap klaar.</li></ol>
+      <p>VacaTurbo werkt alleen in je eigen exemplaar: dan gebruikt hij jouw Gmail, schrijft Claude namens jou en draait de automatische taak in jouw account. Voor de automatische taak heb je een betaald Claude-abonnement nodig (Pro of hoger).</p>
+      <ol><li>Open <a href="https://arjenaea-art.github.io/sollicitatie-assistent/#installeren" target="_blank" rel="noopener">de installatiepagina</a> en klik op <b>Installeer in mijn Claude</b>.</li><li>Verstuur het ingevulde bericht. Claude geeft je de link naar je eigen app.</li><li>Zie je dit scherm zonder gele melding bovenaan, dan is deze stap klaar.</li></ol>
       <div class="st"></div></div><div class="act"></div></div>
     <div class="step glass" data-k="gmail"><div class="circ">2</div><div><h3>Gmail toevoegen</h3>
       <ol><li>Ga in Claude naar <b>Plugins</b> (claude.ai/plugins).</li><li>Zoek <b>Gmail</b>, klik <b>Verbinden</b> en log in met je Google-account.</li><li>Kom terug en klik hiernaast op <b>Test Gmail</b>. Kies <b>Toestaan</b> als Claude om toestemming vraagt.</li></ol>
@@ -552,7 +552,7 @@ dialog::backdrop{background:rgba(6,9,24,.7);backdrop-filter:blur(3px)}
 <script>
 {
 /* ============ config ============ */
-const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.1.1";
+const SLUG="__SLUG__",URL_ART="__URL__",APP_VERSION="2.1.2";
 const REPO="https://github.com/arjenaea-art/sollicitatie-assistent",PAGES="https://arjenaea-art.github.io/sollicitatie-assistent/";
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PDFW="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",MAMMOTH="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const GM="Gmail",CR="Claude Code Remote";
@@ -1002,7 +1002,7 @@ const errTxt=e=>e?(e.code||"fout")+(e.message?": "+String(e.message).slice(0,300
 function taskErr(e){const c=e&&e.code,m=String(e&&e.message||"");
  if(/environment/i.test(m))return"Je Claude-account heeft nog geen plek voor geplande taken. Maak de taak één keer zelf aan met de stappen hieronder; daarna werkt alles vanzelf.";
  if(c==="approval_required"||c==="not_in_manifest")return"De app kreeg geen toestemming om een taak te maken. Klik nogmaals en kies Toestaan, of maak de taak zelf aan met de stappen hieronder.";
- if(c==="held_export"||c==="not_granted"||c==="capability_disabled")return"Dit werkt alleen in je eigen kopie van VacaTurbo (zie stap 1 op Start).";
+ if(c==="held_export"||c==="not_granted"||c==="capability_disabled")return"Dit werkt alleen in je eigen exemplaar van VacaTurbo (zie stap 1 op Start).";
  if(c==="server_not_connected"||c==="blocked_by_policy")return"De app mag in jouw account geen geplande taken maken. Maak de taak zelf aan met de stappen hieronder.";
  return"De app kon de taak niet aanmaken. Maak hem zelf aan met de stappen hieronder.";}
 const UUID=/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
@@ -1054,7 +1054,7 @@ $("dSelf").addEventListener("click",()=>showWiz(null));
 $("dOff").addEventListener("click",()=>{const b=$("dOff");if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Zeker weten? Klik nogmaals";return}b.dataset.arm="";b.textContent="Uitzetten";busy(b,async()=>{try{const k=await idKey("delete_trigger");for(const id of[S.meta.triggerId,S.meta.workerId].filter(Boolean))await call(CR,"delete_trigger",{[k]:id});await saveMeta({triggerId:"",workerId:"",taskCron:""});msg("dMsg","Uitgezet.","ok")}catch(e){msg("dMsg",mcpErr(e,"Geplande taken"),"bad")}})});
 $("wizName").addEventListener("click",()=>copyText("VacaTurbo","wizMsg"));
 $("wizCopy").addEventListener("click",async()=>{await ensureInstallId();const t=taskPrompt();$("wizPrompt").textContent=t;copyText(t,"wizMsg")});
-$("wizFind").addEventListener("click",()=>busy($("wizFind"),async()=>{msg("wizMsg","Zoeken…","",true);if(!S.mcp){msg("wizMsg","Zoeken kan alleen in je eigen kopie.","bad");return}const had=S.meta.triggerId;if(await recoverIds()&&S.meta.triggerId){if(S.meta.triggerId!==had||!$("wiz").hidden)foundTask()}else msg("wizMsg",S.lastErr?"Zoeken lukte niet ("+errTxt(S.lastErr)+"). Plak het taak-id hieronder.":"Nog niet gevonden. Heb je de taak opgeslagen met de gekopieerde opdracht? Anders: plak het taak-id hieronder.","bad")}));
+$("wizFind").addEventListener("click",()=>busy($("wizFind"),async()=>{msg("wizMsg","Zoeken…","",true);if(!S.mcp){msg("wizMsg","Zoeken kan alleen in je eigen exemplaar.","bad");return}const had=S.meta.triggerId;if(await recoverIds()&&S.meta.triggerId){if(S.meta.triggerId!==had||!$("wiz").hidden)foundTask()}else msg("wizMsg",S.lastErr?"Zoeken lukte niet ("+errTxt(S.lastErr)+"). Plak het taak-id hieronder.":"Nog niet gevonden. Heb je de taak opgeslagen met de gekopieerde opdracht? Anders: plak het taak-id hieronder.","bad")}));
 $("wizId").addEventListener("change",async()=>{const v=($("wizId").value.match(/trig_[A-Za-z0-9]+/)||[])[0];if(!v){msg("wizMsg","Een taak-id begint met trig_.","bad");return}await saveMeta({triggerId:v,taskCron:"onbekend"});$("wizId").value="";foundTask()});
 
 /* bestaande taak bijwerken naar deze versie (alleen de opdracht, niet het tijdstip) */
